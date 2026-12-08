@@ -1,0 +1,347 @@
+<!doctype html>
+<html lang="pt-BR">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <meta
+            name="description"
+            content="Agrolar, catálogo e orçamento demonstrativos para Introdução ao Desenvolvimento Web."
+        />
+        <title>Jardinagem | Agrolar</title>
+        <link rel="stylesheet" href="css/estilos.css" />
+        <script src="js/catalogo.js" defer></script>
+        <script src="js/main.js" defer></script>
+    </head>
+    <body data-prefix="">
+        <a class="skip" href="#conteudo">Pular para o conteúdo</a>
+
+        <!-- Cabeçalho: marca, busca e navegação -->
+        <header class="site-header">
+            <div class="shell topbar">
+                <a class="brand" href="index.html" aria-label="Agrolar, página inicial"
+                    ><span class="brand-mark" aria-hidden="true"
+                        ><svg viewBox="0 0 48 48" width="30" height="30">
+                            <path
+                                fill="currentColor"
+                                d="M44 4C36 12 23 10 15 19 9 25 8 32 6 42c7-7 16-15 29-24-8 9-18 16-25 25 8-5 19-5 25-11 7-7 9-15 9-28Z"
+                            /></svg></span
+                    ><span class="brand-copy"
+                        ><strong>AGROLAR</strong><small>AGRO E CONSTRUÇÃO</small></span
+                    ></a
+                >
+                <form
+                    class="global-search"
+                    role="search"
+                    aria-label="Busca geral"
+                    action="busca.html"
+                    method="get"
+                >
+                    <label for="busca-geral" class="sr-only">Buscar materiais e produtos</label
+                    ><input
+                        id="busca-geral"
+                        name="q"
+                        type="search"
+                        maxlength="100"
+                        placeholder="Buscar materiais e produtos"
+                    /><button type="submit" aria-label="Buscar">
+                        <svg
+                            class="icon"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="1.55"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            aria-hidden="true"
+                        >
+                            <circle cx="10.5" cy="10.5" r="5.5" />
+                            <path d="m15 15 4.5 4.5" />
+                        </svg>
+                    </button>
+                </form>
+                <div class="top-actions">
+                    <a class="button top-quote" href="orcamento.html">Pedir orçamento</a
+                    ><a class="cart-link" href="carrinho.html" aria-label="Carrinho"
+                        ><svg
+                            class="icon"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="1.55"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            aria-hidden="true"
+                        >
+                            <path d="M3 4h3l2.5 10H19l2-7H7m2 11h.01M18 18h.01" />
+                            <circle cx="9" cy="19" r="1" />
+                            <circle cx="18" cy="19" r="1" /></svg
+                        ><span data-cart-count hidden>0</span></a
+                    >
+                </div>
+            </div>
+            <div class="nav-band">
+                <nav class="shell market-nav" aria-label="Navegação principal">
+                    <details class="category-menu">
+                        <summary>Categorias</summary>
+                        <ul>
+                            <li><a href="construcao.html">Construção</a></li>
+                            <li><a href="hidraulica.html">Hidráulica</a></li>
+                            <li><a href="ferramentas.html">Ferramentas</a></li>
+                            <li><a href="jardinagem.html" aria-current="page">Jardinagem</a></li>
+                            <li><a href="agro.html">Agropecuária</a></li>
+                            <li><a href="pets.html">Pets</a></li>
+                        </ul>
+                    </details>
+                    <a class="nav-category" href="construcao.html">Construção</a>
+                    <a class="nav-category" href="hidraulica.html">Hidráulica</a>
+                    <a class="nav-category" href="ferramentas.html">Ferramentas</a>
+                    <a class="nav-category" href="jardinagem.html" aria-current="page">Jardinagem</a>
+                    <a class="nav-category" href="agro.html">Agropecuária</a>
+                    <a class="nav-category" href="pets.html">Pets</a>
+                    <a href="ofertas.html">Ofertas</a><a href="contato.html">Contato</a>
+                    <a class="nav-favorites" href="favoritos.html"
+                        ><svg class="nav-heart" viewBox="0 0 24 24" aria-hidden="true">
+                            <path
+                                d="M12 21S3 15.4 3 8.9a4.9 4.9 0 0 1 9-2.7 4.9 4.9 0 0 1 9 2.7C21 15.4 12 21 12 21Z"
+                            /></svg
+                        ><span>Meus Favoritos</span></a
+                    >
+                </nav>
+            </div>
+        </header>
+
+        <!-- Conteúdo principal da página -->
+        <main id="conteudo" tabindex="-1">
+            <nav class="shell breadcrumb" aria-label="Caminho da página">
+                <ol>
+                    <li><a href="index.html">Início</a></li>
+                    <li aria-current="page">Jardinagem</li>
+                </ol>
+            </nav>
+            <section class="dept-hero dept-jardinagem">
+                <div class="shell">
+                    <h1>Jardinagem</h1>
+                    <p>Plantas e espaços bem cuidados.</p>
+                </div>
+            </section>
+            <section
+                class="shell section catalog"
+                data-catalog
+                data-limit="4"
+                aria-labelledby="catalogo"
+            >
+                <div class="dept-layout">
+                    <aside class="dept-sidebar" aria-label="Filtros do departamento" data-sidebar hidden>
+                        <details class="sidebar-toggle" open>
+                            <summary><span>Filtros</span><small>Jardinagem</small></summary>
+                            <p class="sidebar-caption" aria-hidden="true">Filtros</p>
+                            <form
+                                class="filter-box sidebar-form"
+                                data-filter
+                                role="search"
+                                aria-label="Filtros de Jardinagem"
+                                hidden
+                            >
+                                <div class="field sidebar-search">
+                                    <label for="busca-lista">Buscar neste departamento</label
+                                    ><input
+                                        type="search"
+                                        id="busca-lista"
+                                        name="q"
+                                        maxlength="100"
+                                        placeholder="Digite o nome do produto"
+                                    />
+                                </div>
+                                <details class="filter-group">
+                                    <summary>Categoria</summary>
+                                    <ul class="filter-options sidebar-links">
+                                        <li><a href="construcao.html">Construção</a></li>
+                                        <li><a href="hidraulica.html">Hidráulica</a></li>
+                                        <li><a href="ferramentas.html">Ferramentas</a></li>
+                                        <li>
+                                            <a href="jardinagem.html" aria-current="page">Jardinagem</a>
+                                        </li>
+                                        <li><a href="agro.html">Agropecuária</a></li>
+                                        <li><a href="pets.html">Pets</a></li>
+                                    </ul>
+                                </details>
+                                <details class="filter-group" open>
+                                    <summary>Subcategoria</summary>
+                                    <div class="filter-options" data-options="kind"></div>
+                                </details>
+                                <details class="filter-group">
+                                    <summary>Marca</summary>
+                                    <div class="filter-options" data-options="brand"></div>
+                                </details>
+                                <details class="filter-group">
+                                    <summary>Preço</summary>
+                                    <div class="filter-options price-range" data-price-range>
+                                        <div class="price-range-heading">
+                                            <label for="preco-maximo">Preço máximo</label
+                                            ><span data-price-value aria-hidden="true"></span>
+                                        </div>
+                                        <input id="preco-maximo" name="max" type="range" step="1" />
+                                        <div class="price-range-limits" aria-hidden="true">
+                                            <span data-price-min></span><span data-price-max></span>
+                                        </div>
+                                    </div>
+                                </details>
+                                <button type="reset" class="button outline sidebar-reset">
+                                    Limpar filtros
+                                </button>
+                            </form>
+                        </details>
+                    </aside>
+                    <div class="dept-results">
+                        <h2 id="catalogo">Produtos de Jardinagem</h2>
+                        <p class="note result-count" data-results role="status"></p>
+                        <p class="empty" data-empty hidden>
+                            Nenhum produto encontrado. Altere a busca ou limpe os filtros.
+                        </p>
+                        <ul class="cards department-cards" data-list>
+                            <li
+                                class="product-card"
+                                data-produto
+                                data-id="1205"
+                                data-cat="jardinagem"
+                                data-brand=""
+                                data-kind="Poda"
+                                data-use="Cortar"
+                                data-cent="3780"
+                            >
+                                <a href="produtos/1205.html" class="product-link">
+                                    <img
+                                        src="imagens/1205-tesoura-poda.jpg"
+                                        alt=""
+                                        width="360"
+                                        height="240"
+                                        loading="lazy"
+                                    />
+                                    <span class="product-info"
+                                        ><strong>Tesoura de poda hobby</strong
+                                        ><span class="price">R$ 37,80</span></span
+                                    >
+                                </a>
+                            </li>
+                            <li
+                                class="product-card"
+                                data-produto
+                                data-id="2208"
+                                data-cat="jardinagem"
+                                data-brand="Santeno"
+                                data-kind="Irrigação"
+                                data-use="Regar"
+                                data-cent="168"
+                            >
+                                <a href="produtos/2208.html" class="product-link">
+                                    <img
+                                        src="imagens/mangueira.jpg"
+                                        alt=""
+                                        width="360"
+                                        height="240"
+                                        loading="lazy"
+                                    />
+                                    <span class="product-info"
+                                        ><strong>Mangueira de irrigação Santeno</strong
+                                        ><span class="price">R$ 1,68 <small>/ m</small></span></span
+                                    >
+                                </a>
+                            </li>
+                            <li
+                                class="product-card"
+                                data-produto
+                                data-id="3317"
+                                data-cat="jardinagem"
+                                data-brand="Tramontina"
+                                data-kind="Ferramentas de jardim"
+                                data-use="Plantar"
+                                data-cent="1890"
+                            >
+                                <a href="produtos/3317.html" class="product-link">
+                                    <img
+                                        src="imagens/pazinha.jpg"
+                                        alt=""
+                                        width="360"
+                                        height="240"
+                                        loading="lazy"
+                                    />
+                                    <span class="product-info"
+                                        ><strong>Pazinha larga de jardim</strong
+                                        ><span class="price">R$ 18,90</span></span
+                                    >
+                                </a>
+                            </li>
+                            <li
+                                class="product-card"
+                                data-produto
+                                data-id="756"
+                                data-cat="jardinagem"
+                                data-brand="Famastil"
+                                data-kind="Ferramentas de jardim"
+                                data-use="Limpar"
+                                data-cent="2100"
+                            >
+                                <a href="produtos/756.html" class="product-link">
+                                    <img
+                                        src="imagens/rastelo.jpg"
+                                        alt=""
+                                        width="360"
+                                        height="240"
+                                        loading="lazy"
+                                    />
+                                    <span class="product-info"
+                                        ><strong>Rastelo plástico 15 dentes</strong
+                                        ><span class="price">R$ 21,00</span></span
+                                    >
+                                </a>
+                            </li>
+                            <li
+                                class="product-card"
+                                data-produto
+                                data-id="1753"
+                                data-cat="jardinagem"
+                                data-brand="Bella Fiore"
+                                data-kind="Vasos"
+                                data-use="Plantar"
+                                data-cent="273"
+                            >
+                                <a href="produtos/1753.html" class="product-link">
+                                    <img
+                                        src="imagens/vaso.jpg"
+                                        alt=""
+                                        width="360"
+                                        height="240"
+                                        loading="lazy"
+                                    />
+                                    <span class="product-info"
+                                        ><strong>Vaso Bella Fiore 600 ml</strong
+                                        ><span class="price">R$ 2,73</span></span
+                                    >
+                                </a>
+                            </li>
+                        </ul>
+                        <div class="more-row">
+                            <button class="button" type="button" data-more hidden>
+                                Ver mais <span aria-hidden="true">⌄</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- Rodapé: informações e créditos -->
+        <footer class="site-footer">
+            <div class="shell">
+                <div class="footer-grid">
+                    <div>
+                        <strong>Agrolar | Agro e Construção</strong>
+                        <p>Sinop, MT</p>
+                    </div>
+                    <address>Av. Avaliação Nota Dez<br />Contato: 6691010-1010</address>
+                </div>
+                <p class="credits">Todos os direitos reservados @Glau e João.</p>
+            </div>
+        </footer>
+    </body>
+</html>

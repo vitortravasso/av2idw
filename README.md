@@ -22,4 +22,3 @@ O site apresenta o catálogo de uma loja de materiais para construção e agrope
 
 - A raiz contém index.html e as páginas gerais. A pasta produtos contém páginas de detalhe individuais. O catálogo usa HTML e um arquivo JavaScript local com dados de exibição e valores finais. Imagens e ilustrações são locais. O site usa as fotos coletadas pelo grupo na internet. A logo e a fachada são fictícias, geradas pelo ChatGPT.
 - O projeto não utiliza frameworks, templates prontos, APIs externas, servidor, banco de dados ou checkout real.
-

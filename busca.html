@@ -1,0 +1,1127 @@
+<!doctype html>
+<html lang="pt-BR">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <meta
+            name="description"
+            content="Agrolar, catálogo e orçamento demonstrativos para Introdução ao Desenvolvimento Web."
+        />
+        <title>Busca | Agrolar</title>
+        <link rel="stylesheet" href="css/estilos.css" />
+        <script src="js/catalogo.js" defer></script>
+        <script src="js/main.js" defer></script>
+    </head>
+    <body data-prefix="">
+        <a class="skip" href="#conteudo">Pular para o conteúdo</a>
+
+        <!-- Cabeçalho: marca, busca e navegação -->
+        <header class="site-header">
+            <div class="shell topbar">
+                <a class="brand" href="index.html" aria-label="Agrolar, página inicial"
+                    ><span class="brand-mark" aria-hidden="true"
+                        ><svg viewBox="0 0 48 48" width="30" height="30">
+                            <path
+                                fill="currentColor"
+                                d="M44 4C36 12 23 10 15 19 9 25 8 32 6 42c7-7 16-15 29-24-8 9-18 16-25 25 8-5 19-5 25-11 7-7 9-15 9-28Z"
+                            /></svg></span
+                    ><span class="brand-copy"
+                        ><strong>AGROLAR</strong><small>AGRO E CONSTRUÇÃO</small></span
+                    ></a
+                >
+                <form
+                    class="global-search"
+                    role="search"
+                    aria-label="Busca geral"
+                    action="busca.html"
+                    method="get"
+                >
+                    <label for="busca-geral" class="sr-only">Buscar materiais e produtos</label
+                    ><input
+                        id="busca-geral"
+                        name="q"
+                        type="search"
+                        maxlength="100"
+                        placeholder="Buscar materiais e produtos"
+                    /><button type="submit" aria-label="Buscar">
+                        <svg
+                            class="icon"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="1.55"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            aria-hidden="true"
+                        >
+                            <circle cx="10.5" cy="10.5" r="5.5" />
+                            <path d="m15 15 4.5 4.5" />
+                        </svg>
+                    </button>
+                </form>
+                <div class="top-actions">
+                    <a class="button top-quote" href="orcamento.html">Pedir orçamento</a
+                    ><a class="cart-link" href="carrinho.html" aria-label="Carrinho"
+                        ><svg
+                            class="icon"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="1.55"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            aria-hidden="true"
+                        >
+                            <path d="M3 4h3l2.5 10H19l2-7H7m2 11h.01M18 18h.01" />
+                            <circle cx="9" cy="19" r="1" />
+                            <circle cx="18" cy="19" r="1" /></svg
+                        ><span data-cart-count hidden>0</span></a
+                    >
+                </div>
+            </div>
+            <div class="nav-band">
+                <nav class="shell market-nav" aria-label="Navegação principal">
+                    <details class="category-menu">
+                        <summary>Categorias</summary>
+                        <ul>
+                            <li><a href="construcao.html">Construção</a></li>
+                            <li><a href="hidraulica.html">Hidráulica</a></li>
+                            <li><a href="ferramentas.html">Ferramentas</a></li>
+                            <li><a href="jardinagem.html">Jardinagem</a></li>
+                            <li><a href="agro.html">Agropecuária</a></li>
+                            <li><a href="pets.html">Pets</a></li>
+                        </ul>
+                    </details>
+                    <a class="nav-category" href="construcao.html">Construção</a>
+                    <a class="nav-category" href="hidraulica.html">Hidráulica</a>
+                    <a class="nav-category" href="ferramentas.html">Ferramentas</a>
+                    <a class="nav-category" href="jardinagem.html">Jardinagem</a>
+                    <a class="nav-category" href="agro.html">Agropecuária</a>
+                    <a class="nav-category" href="pets.html">Pets</a>
+                    <a href="ofertas.html">Ofertas</a><a href="contato.html">Contato</a>
+                    <a class="nav-favorites" href="favoritos.html"
+                        ><svg class="nav-heart" viewBox="0 0 24 24" aria-hidden="true">
+                            <path
+                                d="M12 21S3 15.4 3 8.9a4.9 4.9 0 0 1 9-2.7 4.9 4.9 0 0 1 9 2.7C21 15.4 12 21 12 21Z"
+                            /></svg
+                        ><span>Meus Favoritos</span></a
+                    >
+                </nav>
+            </div>
+        </header>
+
+        <!-- Conteúdo principal da página -->
+        <main id="conteudo" tabindex="-1">
+            <nav class="shell breadcrumb" aria-label="Caminho da página">
+                <ol>
+                    <li><a href="index.html">Início</a></li>
+                    <li aria-current="page">Busca</li>
+                </ol>
+            </nav>
+            <section class="title-band">
+                <div class="shell"><h1>Busca no catálogo</h1></div>
+            </section>
+            <section
+                class="shell section catalog"
+                data-catalog
+                data-limit="4"
+                aria-labelledby="catalogo"
+            >
+                <h2 id="catalogo">Resultados da busca</h2>
+                <p class="note result-count" role="status" data-results></p>
+                <p class="empty" data-empty hidden>Nenhum produto encontrado. Tente outro termo.</p>
+                <ul class="cards department-cards" data-list>
+                    <li
+                        class="product-card"
+                        data-produto
+                        data-id="1303"
+                        data-cat="construcao"
+                        data-brand="Canaã"
+                        data-kind="Argamassas e cimentos"
+                        data-search-kind="Argamassas"
+                        data-use="Assentamento"
+                        data-cent="2310"
+                    >
+                        <a href="produtos/1303.html" class="product-link">
+                            <img
+                                src="imagens/1303-argamassa-ac-i.jpg"
+                                alt=""
+                                width="360"
+                                height="240"
+                                loading="lazy"
+                            />
+                            <span class="product-info"
+                                ><strong>Argamassa AC I 20 kg</strong
+                                ><span class="price">R$ 23,10</span></span
+                            >
+                        </a>
+                    </li>
+                    <li
+                        class="product-card"
+                        data-produto
+                        data-id="5994"
+                        data-cat="construcao"
+                        data-brand="Pratic"
+                        data-kind="Cimentos"
+                        data-use="Preparo de massa"
+                        data-cent="840"
+                    >
+                        <a href="produtos/5994.html" class="product-link">
+                            <img
+                                src="imagens/cimento.jpg"
+                                alt=""
+                                width="360"
+                                height="240"
+                                loading="lazy"
+                            />
+                            <span class="product-info"
+                                ><strong>Cimento 2 kg</strong><span class="price">R$ 8,40</span></span
+                            >
+                        </a>
+                    </li>
+                    <li
+                        class="product-card"
+                        data-produto
+                        data-id="1278"
+                        data-cat="construcao"
+                        data-brand="Fischer"
+                        data-use="Movimentação"
+                        data-cent="20790"
+                    >
+                        <a href="produtos/1278.html" class="product-link">
+                            <img
+                                src="imagens/carrinho.jpg"
+                                alt=""
+                                width="360"
+                                height="240"
+                                loading="lazy"
+                            />
+                            <span class="product-info"
+                                ><strong>Carrinho de mão 60 L</strong
+                                ><span class="price">R$ 207,90</span></span
+                            >
+                        </a>
+                    </li>
+                    <li
+                        class="product-card"
+                        data-produto
+                        data-id="3609"
+                        data-cat="construcao"
+                        data-brand="Atlas"
+                        data-kind="Pintura"
+                        data-use="Acabamento"
+                        data-cent="609"
+                    >
+                        <a href="produtos/3609.html" class="product-link">
+                            <img src="imagens/rolo.jpg" alt="" width="360" height="240" loading="lazy" />
+                            <span class="product-info"
+                                ><strong>Rolo de pintura 5 cm</strong
+                                ><span class="price">R$ 6,09</span></span
+                            >
+                        </a>
+                    </li>
+                    <li
+                        class="product-card"
+                        data-produto
+                        data-id="5512"
+                        data-cat="construcao"
+                        data-brand="Pisocryl"
+                        data-kind="Pintura"
+                        data-use="Acabamento"
+                        data-cent="28980"
+                    >
+                        <a href="produtos/5512.html" class="product-link">
+                            <img
+                                src="imagens/5512-pisocryl.jpg"
+                                alt=""
+                                width="360"
+                                height="240"
+                                loading="lazy"
+                            />
+                            <span class="product-info"
+                                ><strong>Tinta para piso Pisocryl cinza 18 L</strong
+                                ><span class="price">R$ 289,80</span></span
+                            >
+                        </a>
+                    </li>
+                    <li
+                        class="product-card"
+                        data-produto
+                        data-id="6783"
+                        data-cat="construcao"
+                        data-brand="Coral"
+                        data-kind="Pintura"
+                        data-use="Acabamento"
+                        data-cent="5040"
+                    >
+                        <a href="produtos/6783.html" class="product-link">
+                            <img
+                                src="imagens/6783-coralar.jpg"
+                                alt=""
+                                width="360"
+                                height="240"
+                                loading="lazy"
+                            />
+                            <span class="product-info"
+                                ><strong>Tinta acrílica Coralar Oceano 3,6 L</strong
+                                ><span class="price">R$ 50,40</span></span
+                            >
+                        </a>
+                    </li>
+                    <li
+                        class="product-card"
+                        data-produto
+                        data-id="1304"
+                        data-cat="construcao"
+                        data-brand="Canaã"
+                        data-kind="Argamassas e cimentos"
+                        data-search-kind="Argamassas"
+                        data-use="Assentamento"
+                        data-cent="2940"
+                    >
+                        <a href="produtos/1304.html" class="product-link">
+                            <img
+                                src="imagens/1304-argamassa-ac-ii.jpg"
+                                alt=""
+                                width="360"
+                                height="240"
+                                loading="lazy"
+                            />
+                            <span class="product-info"
+                                ><strong>Argamassa AC II 20 kg</strong
+                                ><span class="price">R$ 29,40</span></span
+                            >
+                        </a>
+                    </li>
+                    <li
+                        class="product-card"
+                        data-produto
+                        data-id="2064"
+                        data-cat="construcao"
+                        data-brand="Canaã"
+                        data-kind="Argamassas e cimentos"
+                        data-search-kind="Argamassas"
+                        data-use="Assentamento"
+                        data-cent="3360"
+                    >
+                        <a href="produtos/2064.html" class="product-link">
+                            <img
+                                src="imagens/2064-argamassa-ac-iii.jpg"
+                                alt=""
+                                width="360"
+                                height="240"
+                                loading="lazy"
+                            />
+                            <span class="product-info"
+                                ><strong>Argamassa AC III 20 kg</strong
+                                ><span class="price">R$ 33,60</span></span
+                            >
+                        </a>
+                    </li>
+                    <li
+                        class="product-card"
+                        data-produto
+                        data-id="1305"
+                        data-cat="construcao"
+                        data-brand=""
+                        data-kind="Argamassas e cimentos"
+                        data-search-kind="Massas para reboco"
+                        data-use="Reboco"
+                        data-cent="2310"
+                    >
+                        <a href="produtos/1305.html" class="product-link">
+                            <img
+                                src="imagens/massa-pronta.jpg"
+                                alt=""
+                                width="360"
+                                height="240"
+                                loading="lazy"
+                            />
+                            <span class="product-info"
+                                ><strong>Massa pronta para reboco 20 kg</strong
+                                ><span class="price">R$ 23,10</span></span
+                            >
+                        </a>
+                    </li>
+                    <li
+                        class="product-card"
+                        data-produto
+                        data-id="143"
+                        data-cat="ferramentas"
+                        data-brand=""
+                        data-kind="Ferramentas de pedreiro"
+                        data-use="Movimentação"
+                        data-cent="1680"
+                    >
+                        <a href="produtos/143.html" class="product-link">
+                            <img
+                                src="imagens/balde.jpg"
+                                alt=""
+                                width="360"
+                                height="240"
+                                loading="lazy"
+                            />
+                            <span class="product-info"
+                                ><strong>Balde de pedreiro 12 L</strong
+                                ><span class="price">R$ 16,80</span></span
+                            >
+                        </a>
+                    </li>
+                    <li
+                        class="product-card"
+                        data-produto
+                        data-id="3366"
+                        data-cat="hidraulica"
+                        data-brand="Astra"
+                        data-kind="Drenagem"
+                        data-use="Esgoto"
+                        data-cent="2520"
+                    >
+                        <a href="produtos/3366.html" class="product-link">
+                            <img
+                                src="imagens/sifonada.jpg"
+                                alt=""
+                                width="360"
+                                height="240"
+                                loading="lazy"
+                            />
+                            <span class="product-info"
+                                ><strong>Caixa sifonada quadrada</strong
+                                ><span class="price">R$ 25,20</span></span
+                            >
+                        </a>
+                    </li>
+                    <li
+                        class="product-card"
+                        data-produto
+                        data-id="116"
+                        data-cat="hidraulica"
+                        data-brand="Krona"
+                        data-kind="Tubos"
+                        data-use="Esgoto"
+                        data-cent="9660"
+                    >
+                        <a href="produtos/116.html" class="product-link">
+                            <img src="imagens/tubo.jpg" alt="" width="360" height="240" loading="lazy" />
+                            <span class="product-info"
+                                ><strong>Tubo PVC para esgoto 100 mm</strong
+                                ><span class="price">R$ 96,60</span></span
+                            >
+                        </a>
+                    </li>
+                    <li
+                        class="product-card"
+                        data-produto
+                        data-id="215"
+                        data-cat="hidraulica"
+                        data-brand="Fortlev"
+                        data-kind="Caixas d’água"
+                        data-search-kind="Caixas d’água Reservatórios"
+                        data-use="Armazenamento"
+                        data-cent="31290"
+                    >
+                        <a href="produtos/215.html" class="product-link">
+                            <img
+                                src="imagens/caixa.jpg"
+                                alt=""
+                                width="360"
+                                height="240"
+                                loading="lazy"
+                            />
+                            <span class="product-info"
+                                ><strong>Caixa d’água 500 L</strong
+                                ><span class="price">R$ 312,90</span></span
+                            >
+                        </a>
+                    </li>
+                    <li
+                        class="product-card"
+                        data-produto
+                        data-id="527"
+                        data-cat="hidraulica"
+                        data-brand=""
+                        data-kind="Registros"
+                        data-use="Abastecimento"
+                        data-cent="1029"
+                    >
+                        <a href="produtos/527.html" class="product-link">
+                            <img
+                                src="imagens/registro.jpg"
+                                alt=""
+                                width="360"
+                                height="240"
+                                loading="lazy"
+                            />
+                            <span class="product-info"
+                                ><strong>Registro esfera 25 mm</strong
+                                ><span class="price">R$ 10,29</span></span
+                            >
+                        </a>
+                    </li>
+                    <li
+                        class="product-card"
+                        data-produto
+                        data-id="549"
+                        data-cat="hidraulica"
+                        data-brand=""
+                        data-kind="Conexões"
+                        data-use="Esgoto"
+                        data-cent="798"
+                    >
+                        <a href="produtos/549.html" class="product-link">
+                            <img
+                                src="imagens/joelho.jpg"
+                                alt=""
+                                width="360"
+                                height="240"
+                                loading="lazy"
+                            />
+                            <span class="product-info"
+                                ><strong>Joelho 90° para esgoto DN 100</strong
+                                ><span class="price">R$ 7,98</span></span
+                            >
+                        </a>
+                    </li>
+                    <li
+                        class="product-card"
+                        data-produto
+                        data-id="6222"
+                        data-cat="hidraulica"
+                        data-brand="Herc"
+                        data-kind="Drenagem"
+                        data-use="Esgoto"
+                        data-cent="1050"
+                    >
+                        <a href="produtos/6222.html" class="product-link">
+                            <img
+                                src="imagens/sifao.jpg"
+                                alt=""
+                                width="360"
+                                height="240"
+                                loading="lazy"
+                            />
+                            <span class="product-info"
+                                ><strong>Sifão branco extensivo 74 cm</strong
+                                ><span class="price">R$ 10,50</span></span
+                            >
+                        </a>
+                    </li>
+                    <li
+                        class="product-card"
+                        data-produto
+                        data-id="577"
+                        data-cat="hidraulica"
+                        data-brand=""
+                        data-kind="Conexões"
+                        data-use="Esgoto"
+                        data-cent="294"
+                    >
+                        <a href="produtos/577.html" class="product-link">
+                            <img src="imagens/te.jpg" alt="" width="360" height="240" loading="lazy" />
+                            <span class="product-info"
+                                ><strong>Tê de esgoto DN 40</strong
+                                ><span class="price">R$ 2,94</span></span
+                            >
+                        </a>
+                    </li>
+                    <li
+                        class="product-card"
+                        data-produto
+                        data-id="4530-4529"
+                        data-cat="hidraulica"
+                        data-brand="Icasa"
+                        data-kind="Louças"
+                        data-use="Banheiro"
+                        data-cent="57330"
+                    >
+                        <a href="produtos/4530-4529.html" class="product-link">
+                            <img
+                                src="imagens/bacia.jpg"
+                                alt=""
+                                width="360"
+                                height="240"
+                                loading="lazy"
+                            />
+                            <span class="product-info"
+                                ><strong>Bacia com caixa acoplada Sabará</strong
+                                ><span class="price">R$ 573,30</span></span
+                            >
+                        </a>
+                    </li>
+                    <li
+                        class="product-card"
+                        data-produto
+                        data-id="5936"
+                        data-cat="ferramentas"
+                        data-brand="Vonder"
+                        data-kind="Medição"
+                        data-use="Medir"
+                        data-cent="1890"
+                    >
+                        <a href="produtos/5936.html" class="product-link">
+                            <img
+                                src="imagens/trena.jpg"
+                                alt=""
+                                width="360"
+                                height="240"
+                                loading="lazy"
+                            />
+                            <span class="product-info"
+                                ><strong>Trena 5 m</strong><span class="price">R$ 18,90</span></span
+                            >
+                        </a>
+                    </li>
+                    <li
+                        class="product-card"
+                        data-produto
+                        data-id="6567"
+                        data-cat="ferramentas"
+                        data-brand="Atlas"
+                        data-kind="Ferramentas de pedreiro"
+                        data-use="Assentar"
+                        data-cent="1890"
+                    >
+                        <a href="produtos/6567.html" class="product-link">
+                            <img
+                                src="imagens/colher.jpg"
+                                alt=""
+                                width="360"
+                                height="240"
+                                loading="lazy"
+                            />
+                            <span class="product-info"
+                                ><strong>Colher de pedreiro 8″</strong
+                                ><span class="price">R$ 18,90</span></span
+                            >
+                        </a>
+                    </li>
+                    <li
+                        class="product-card"
+                        data-produto
+                        data-id="5398"
+                        data-cat="ferramentas"
+                        data-brand="Fertak"
+                        data-kind="Corte"
+                        data-use="Cortar"
+                        data-cent="525"
+                    >
+                        <a href="produtos/5398.html" class="product-link">
+                            <img
+                                src="imagens/estilete.jpg"
+                                alt=""
+                                width="360"
+                                height="240"
+                                loading="lazy"
+                            />
+                            <span class="product-info"
+                                ><strong>Estilete 18 mm</strong><span class="price">R$ 5,25</span></span
+                            >
+                        </a>
+                    </li>
+                    <li
+                        class="product-card"
+                        data-produto
+                        data-id="5383"
+                        data-cat="ferramentas"
+                        data-brand="Fertak"
+                        data-kind="Alicates"
+                        data-use="Apertar"
+                        data-cent="2940"
+                    >
+                        <a href="produtos/5383.html" class="product-link">
+                            <img
+                                src="imagens/alicate.jpg"
+                                alt=""
+                                width="360"
+                                height="240"
+                                loading="lazy"
+                            />
+                            <span class="product-info"
+                                ><strong>Alicate universal 8″</strong
+                                ><span class="price">R$ 29,40</span></span
+                            >
+                        </a>
+                    </li>
+                    <li
+                        class="product-card"
+                        data-produto
+                        data-id="2819"
+                        data-cat="ferramentas"
+                        data-brand="Fertak"
+                        data-kind="Martelos"
+                        data-use="Fixar"
+                        data-cent="5040"
+                    >
+                        <a href="produtos/2819.html" class="product-link">
+                            <img
+                                src="imagens/martelo.jpg"
+                                alt=""
+                                width="360"
+                                height="240"
+                                loading="lazy"
+                            />
+                            <span class="product-info"
+                                ><strong>Martelo unha 23 mm</strong
+                                ><span class="price">R$ 50,40</span></span
+                            >
+                        </a>
+                    </li>
+                    <li
+                        class="product-card"
+                        data-produto
+                        data-id="1205"
+                        data-cat="jardinagem"
+                        data-brand=""
+                        data-kind="Poda"
+                        data-use="Cortar"
+                        data-cent="3780"
+                    >
+                        <a href="produtos/1205.html" class="product-link">
+                            <img
+                                src="imagens/1205-tesoura-poda.jpg"
+                                alt=""
+                                width="360"
+                                height="240"
+                                loading="lazy"
+                            />
+                            <span class="product-info"
+                                ><strong>Tesoura de poda hobby</strong
+                                ><span class="price">R$ 37,80</span></span
+                            >
+                        </a>
+                    </li>
+                    <li
+                        class="product-card"
+                        data-produto
+                        data-id="2208"
+                        data-cat="jardinagem"
+                        data-brand="Santeno"
+                        data-kind="Irrigação"
+                        data-use="Regar"
+                        data-cent="168"
+                    >
+                        <a href="produtos/2208.html" class="product-link">
+                            <img
+                                src="imagens/mangueira.jpg"
+                                alt=""
+                                width="360"
+                                height="240"
+                                loading="lazy"
+                            />
+                            <span class="product-info"
+                                ><strong>Mangueira de irrigação Santeno</strong
+                                ><span class="price">R$ 1,68 <small>/ m</small></span></span
+                            >
+                        </a>
+                    </li>
+                    <li
+                        class="product-card"
+                        data-produto
+                        data-id="3317"
+                        data-cat="jardinagem"
+                        data-brand="Tramontina"
+                        data-kind="Ferramentas de jardim"
+                        data-use="Plantar"
+                        data-cent="1890"
+                    >
+                        <a href="produtos/3317.html" class="product-link">
+                            <img
+                                src="imagens/pazinha.jpg"
+                                alt=""
+                                width="360"
+                                height="240"
+                                loading="lazy"
+                            />
+                            <span class="product-info"
+                                ><strong>Pazinha larga de jardim</strong
+                                ><span class="price">R$ 18,90</span></span
+                            >
+                        </a>
+                    </li>
+                    <li
+                        class="product-card"
+                        data-produto
+                        data-id="756"
+                        data-cat="jardinagem"
+                        data-brand="Famastil"
+                        data-kind="Ferramentas de jardim"
+                        data-use="Limpar"
+                        data-cent="2100"
+                    >
+                        <a href="produtos/756.html" class="product-link">
+                            <img
+                                src="imagens/rastelo.jpg"
+                                alt=""
+                                width="360"
+                                height="240"
+                                loading="lazy"
+                            />
+                            <span class="product-info"
+                                ><strong>Rastelo plástico 15 dentes</strong
+                                ><span class="price">R$ 21,00</span></span
+                            >
+                        </a>
+                    </li>
+                    <li
+                        class="product-card"
+                        data-produto
+                        data-id="1753"
+                        data-cat="jardinagem"
+                        data-brand="Bella Fiore"
+                        data-kind="Vasos"
+                        data-use="Plantar"
+                        data-cent="273"
+                    >
+                        <a href="produtos/1753.html" class="product-link">
+                            <img src="imagens/vaso.jpg" alt="" width="360" height="240" loading="lazy" />
+                            <span class="product-info"
+                                ><strong>Vaso Bella Fiore 600 ml</strong
+                                ><span class="price">R$ 2,73</span></span
+                            >
+                        </a>
+                    </li>
+                    <li
+                        class="product-card"
+                        data-produto
+                        data-id="764"
+                        data-cat="agro"
+                        data-brand=""
+                        data-kind="Adubos"
+                        data-cent="903"
+                    >
+                        <a href="produtos/764.html" class="product-link">
+                            <img
+                                src="imagens/764-adubo-04-14-08.jpg"
+                                alt=""
+                                width="360"
+                                height="240"
+                                loading="lazy"
+                            />
+                            <span class="product-info"
+                                ><strong>Adubo 04-14-08 granulado 1 kg</strong
+                                ><span class="price">R$ 9,03</span></span
+                            >
+                        </a>
+                    </li>
+                    <li
+                        class="product-card"
+                        data-produto
+                        data-id="2823"
+                        data-cat="agro"
+                        data-brand="Krupp"
+                        data-kind="Plantadeiras"
+                        data-cent="20790"
+                    >
+                        <a href="produtos/2823.html" class="product-link">
+                            <img
+                                src="imagens/2823-plantadeira-krupp.jpg"
+                                alt=""
+                                width="360"
+                                height="240"
+                                loading="lazy"
+                            />
+                            <span class="product-info"
+                                ><strong>Plantadeira manual Krupp 13</strong
+                                ><span class="price">R$ 207,90</span></span
+                            >
+                        </a>
+                    </li>
+                    <li
+                        class="product-card"
+                        data-produto
+                        data-id="2724"
+                        data-cat="agro"
+                        data-brand="Morlan"
+                        data-kind="Arames"
+                        data-cent="43890"
+                    >
+                        <a href="produtos/2724.html" class="product-link">
+                            <img
+                                src="imagens/2724-arame-farpado-nelore.jpg"
+                                alt=""
+                                width="360"
+                                height="240"
+                                loading="lazy"
+                            />
+                            <span class="product-info"
+                                ><strong>Arame farpado Nelore 500 m</strong
+                                ><span class="price">R$ 438,90</span></span
+                            >
+                        </a>
+                    </li>
+                    <li
+                        class="product-card"
+                        data-produto
+                        data-id="1151"
+                        data-cat="agro"
+                        data-brand=""
+                        data-kind="Telas"
+                        data-use="Cercar"
+                        data-cent="840"
+                    >
+                        <a href="produtos/1151.html" class="product-link">
+                            <img src="imagens/tela.jpg" alt="" width="360" height="240" loading="lazy" />
+                            <span class="product-info"
+                                ><strong>Tela para galinheiro 1,50 m</strong
+                                ><span class="price">R$ 8,40 <small>/ m</small></span></span
+                            >
+                        </a>
+                    </li>
+                    <li
+                        class="product-card"
+                        data-produto
+                        data-id="1053"
+                        data-cat="pets"
+                        data-brand="Besser"
+                        data-kind="Alimentação"
+                        data-use="Alimentar"
+                        data-cent="1470"
+                    >
+                        <a href="produtos/1053.html" class="product-link">
+                            <img
+                                src="imagens/1053-racao-besser-gourmet.jpg"
+                                alt=""
+                                width="360"
+                                height="240"
+                                loading="lazy"
+                            />
+                            <span class="product-info"
+                                ><strong>Ração para gatos Besser Gourmet</strong
+                                ><span class="price">R$ 14,70 <small>/ kg</small></span></span
+                            >
+                        </a>
+                    </li>
+                    <li
+                        class="product-card"
+                        data-produto
+                        data-id="1667"
+                        data-cat="pets"
+                        data-brand="Thor"
+                        data-kind="Alimentação"
+                        data-use="Alimentar"
+                        data-cent="1680"
+                    >
+                        <a href="produtos/1667.html" class="product-link">
+                            <img
+                                src="imagens/1667-racao-thor-junior.jpg"
+                                alt=""
+                                width="360"
+                                height="240"
+                                loading="lazy"
+                            />
+                            <span class="product-info"
+                                ><strong>Ração para cães Thor Junior</strong
+                                ><span class="price">R$ 16,80 <small>/ kg</small></span></span
+                            >
+                        </a>
+                    </li>
+                    <li
+                        class="product-card"
+                        data-produto
+                        data-id="1704"
+                        data-cat="pets"
+                        data-brand="Avipet"
+                        data-kind="Acessórios"
+                        data-use="Alimentar"
+                        data-cent="840"
+                    >
+                        <a href="produtos/1704.html" class="product-link">
+                            <img
+                                src="imagens/comedouro-pet.jpg"
+                                alt=""
+                                width="360"
+                                height="240"
+                                loading="lazy"
+                            />
+                            <span class="product-info"
+                                ><strong>Comedouro 600 ml</strong
+                                ><span class="price">R$ 8,40</span></span
+                            >
+                        </a>
+                    </li>
+                    <li
+                        class="product-card"
+                        data-produto
+                        data-id="6486"
+                        data-cat="pets"
+                        data-brand=""
+                        data-kind="Acessórios"
+                        data-use="Identificar"
+                        data-cent="630"
+                    >
+                        <a href="produtos/6486.html" class="product-link">
+                            <img
+                                src="imagens/coleira.jpg"
+                                alt=""
+                                width="360"
+                                height="240"
+                                loading="lazy"
+                            />
+                            <span class="product-info"
+                                ><strong>Coleira elástica para gatos</strong
+                                ><span class="price">R$ 6,30</span></span
+                            >
+                        </a>
+                    </li>
+                    <li
+                        class="product-card"
+                        data-produto
+                        data-id="1979"
+                        data-cat="ferramentas"
+                        data-brand="Vonder"
+                        data-kind="Corte"
+                        data-use="Cortar"
+                        data-cent="5040"
+                    >
+                        <a href="produtos/1979.html" class="product-link">
+                            <img src="imagens/arco.jpg" alt="" width="360" height="240" loading="lazy" />
+                            <span class="product-info"
+                                ><strong>Arco de serra 12″</strong
+                                ><span class="price">R$ 50,40</span></span
+                            >
+                        </a>
+                    </li>
+                    <li
+                        class="product-card"
+                        data-produto
+                        data-id="3526"
+                        data-cat="ferramentas"
+                        data-brand="Nove54"
+                        data-kind="Chaves"
+                        data-use="Apertar"
+                        data-cent="483"
+                    >
+                        <a href="produtos/3526.html" class="product-link">
+                            <img
+                                src="imagens/phillips.jpg"
+                                alt=""
+                                width="360"
+                                height="240"
+                                loading="lazy"
+                            />
+                            <span class="product-info"
+                                ><strong>Chave Phillips 1/8 × 2″</strong
+                                ><span class="price">R$ 4,83</span></span
+                            >
+                        </a>
+                    </li>
+                    <li
+                        class="product-card"
+                        data-produto
+                        data-id="4716"
+                        data-cat="ferramentas"
+                        data-brand="Black+Decker"
+                        data-kind="Ferramentas elétricas"
+                        data-search-kind="Ferramentas elétricas Black Decker BES41200-BR"
+                        data-cent="34440"
+                    >
+                        <a href="produtos/4716.html" class="product-link">
+                            <img
+                                src="imagens/4716-serra-marmore-black-decker.jpg"
+                                alt=""
+                                width="360"
+                                height="240"
+                                loading="lazy"
+                            />
+                            <span class="product-info"
+                                ><strong>Serra mármore 1.200 W 127 V</strong
+                                ><span class="price">R$ 344,40</span></span
+                            >
+                        </a>
+                    </li>
+                    <li
+                        class="product-card"
+                        data-produto
+                        data-id="6595"
+                        data-cat="ferramentas"
+                        data-brand="Vonder"
+                        data-kind="Ferramentas elétricas"
+                        data-search-kind="Ferramentas elétricas Vonder PFV 074"
+                        data-cent="39480"
+                    >
+                        <a href="produtos/6595.html" class="product-link">
+                            <img
+                                src="imagens/6595-parafusadeira-vonder.jpg"
+                                alt=""
+                                width="360"
+                                height="240"
+                                loading="lazy"
+                            />
+                            <span class="product-info"
+                                ><strong>Furadeira/parafusadeira 12 V PFV 074</strong
+                                ><span class="price">R$ 394,80</span></span
+                            >
+                        </a>
+                    </li>
+                    <li
+                        class="product-card"
+                        data-produto
+                        data-id="3319"
+                        data-cat="pets"
+                        data-brand="Avipet"
+                        data-kind="Higiene"
+                        data-search-kind="Higiene shampoo xampu condicionador"
+                        data-cent="1890"
+                    >
+                        <a href="produtos/3319.html" class="product-link">
+                            <img
+                                src="imagens/3319-shampoo-avipet.jpg"
+                                alt=""
+                                width="360"
+                                height="240"
+                                loading="lazy"
+                            />
+                            <span class="product-info"
+                                ><strong>Shampoo Avipet para cães 700 ml</strong
+                                ><span class="price">R$ 18,90</span></span
+                            >
+                        </a>
+                    </li>
+                    <li
+                        class="product-card"
+                        data-produto
+                        data-id="1635"
+                        data-cat="pets"
+                        data-brand=""
+                        data-kind="Casinhas"
+                        data-search-kind="Casinhas casa abrigo cães cachorro madeira"
+                        data-cent="14280"
+                    >
+                        <a href="produtos/1635.html" class="product-link">
+                            <img
+                                src="imagens/1635-casinha-madeira.jpg"
+                                alt=""
+                                width="360"
+                                height="240"
+                                loading="lazy"
+                            />
+                            <span class="product-info"
+                                ><strong>Casinha de cachorro em madeira nº 2</strong
+                                ><span class="price">R$ 142,80</span></span
+                            >
+                        </a>
+                    </li>
+                </ul>
+                <div class="more-row">
+                    <button class="button" type="button" data-more hidden>
+                        Ver mais <span aria-hidden="true">⌄</span>
+                    </button>
+                </div>
+            </section>
+        </main>
+
+        <!-- Rodapé: informações e créditos -->
+        <footer class="site-footer">
+            <div class="shell">
+                <div class="footer-grid">
+                    <div>
+                        <strong>Agrolar | Agro e Construção</strong>
+                        <p>Sinop, MT</p>
+                    </div>
+                    <address>Av. Avaliação Nota Dez<br />Contato: 6691010-1010</address>
+                </div>
+                <p class="credits">Todos os direitos reservados @Glau e João.</p>
+            </div>
+        </footer>
+    </body>
+</html>

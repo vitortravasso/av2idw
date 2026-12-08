@@ -1,0 +1,473 @@
+<!doctype html>
+<html lang="pt-BR">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <meta
+            name="description"
+            content="Agrolar, catálogo e orçamento demonstrativos para Introdução ao Desenvolvimento Web."
+        />
+        <title>Ferramentas | Agrolar</title>
+        <link rel="stylesheet" href="css/estilos.css" />
+        <script src="js/catalogo.js" defer></script>
+        <script src="js/main.js" defer></script>
+    </head>
+    <body data-prefix="">
+        <a class="skip" href="#conteudo">Pular para o conteúdo</a>
+
+        <!-- Cabeçalho: marca, busca e navegação -->
+        <header class="site-header">
+            <div class="shell topbar">
+                <a class="brand" href="index.html" aria-label="Agrolar, página inicial"
+                    ><span class="brand-mark" aria-hidden="true"
+                        ><svg viewBox="0 0 48 48" width="30" height="30">
+                            <path
+                                fill="currentColor"
+                                d="M44 4C36 12 23 10 15 19 9 25 8 32 6 42c7-7 16-15 29-24-8 9-18 16-25 25 8-5 19-5 25-11 7-7 9-15 9-28Z"
+                            /></svg></span
+                    ><span class="brand-copy"
+                        ><strong>AGROLAR</strong><small>AGRO E CONSTRUÇÃO</small></span
+                    ></a
+                >
+                <form
+                    class="global-search"
+                    role="search"
+                    aria-label="Busca geral"
+                    action="busca.html"
+                    method="get"
+                >
+                    <label for="busca-geral" class="sr-only">Buscar materiais e produtos</label
+                    ><input
+                        id="busca-geral"
+                        name="q"
+                        type="search"
+                        maxlength="100"
+                        placeholder="Buscar materiais e produtos"
+                    /><button type="submit" aria-label="Buscar">
+                        <svg
+                            class="icon"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="1.55"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            aria-hidden="true"
+                        >
+                            <circle cx="10.5" cy="10.5" r="5.5" />
+                            <path d="m15 15 4.5 4.5" />
+                        </svg>
+                    </button>
+                </form>
+                <div class="top-actions">
+                    <a class="button top-quote" href="orcamento.html">Pedir orçamento</a
+                    ><a class="cart-link" href="carrinho.html" aria-label="Carrinho"
+                        ><svg
+                            class="icon"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="1.55"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            aria-hidden="true"
+                        >
+                            <path d="M3 4h3l2.5 10H19l2-7H7m2 11h.01M18 18h.01" />
+                            <circle cx="9" cy="19" r="1" />
+                            <circle cx="18" cy="19" r="1" /></svg
+                        ><span data-cart-count hidden>0</span></a
+                    >
+                </div>
+            </div>
+            <div class="nav-band">
+                <nav class="shell market-nav" aria-label="Navegação principal">
+                    <details class="category-menu">
+                        <summary>Categorias</summary>
+                        <ul>
+                            <li><a href="construcao.html">Construção</a></li>
+                            <li><a href="hidraulica.html">Hidráulica</a></li>
+                            <li><a href="ferramentas.html" aria-current="page">Ferramentas</a></li>
+                            <li><a href="jardinagem.html">Jardinagem</a></li>
+                            <li><a href="agro.html">Agropecuária</a></li>
+                            <li><a href="pets.html">Pets</a></li>
+                        </ul>
+                    </details>
+                    <a class="nav-category" href="construcao.html">Construção</a>
+                    <a class="nav-category" href="hidraulica.html">Hidráulica</a>
+                    <a class="nav-category" href="ferramentas.html" aria-current="page">Ferramentas</a>
+                    <a class="nav-category" href="jardinagem.html">Jardinagem</a>
+                    <a class="nav-category" href="agro.html">Agropecuária</a>
+                    <a class="nav-category" href="pets.html">Pets</a>
+                    <a href="ofertas.html">Ofertas</a><a href="contato.html">Contato</a>
+                    <a class="nav-favorites" href="favoritos.html"
+                        ><svg class="nav-heart" viewBox="0 0 24 24" aria-hidden="true">
+                            <path
+                                d="M12 21S3 15.4 3 8.9a4.9 4.9 0 0 1 9-2.7 4.9 4.9 0 0 1 9 2.7C21 15.4 12 21 12 21Z"
+                            /></svg
+                        ><span>Meus Favoritos</span></a
+                    >
+                </nav>
+            </div>
+        </header>
+
+        <!-- Conteúdo principal da página -->
+        <main id="conteudo" tabindex="-1">
+            <nav class="shell breadcrumb" aria-label="Caminho da página">
+                <ol>
+                    <li><a href="index.html">Início</a></li>
+                    <li aria-current="page">Ferramentas</li>
+                </ol>
+            </nav>
+            <section class="dept-hero dept-ferramentas">
+                <div class="shell">
+                    <h1>Ferramentas</h1>
+                    <p>Desempenho e praticidade no trabalho.</p>
+                </div>
+            </section>
+            <section
+                class="shell section catalog"
+                data-catalog
+                data-limit="4"
+                aria-labelledby="catalogo"
+            >
+                <div class="dept-layout">
+                    <aside class="dept-sidebar" aria-label="Filtros do departamento" data-sidebar hidden>
+                        <details class="sidebar-toggle" open>
+                            <summary><span>Filtros</span><small>Ferramentas</small></summary>
+                            <p class="sidebar-caption" aria-hidden="true">Filtros</p>
+                            <form
+                                class="filter-box sidebar-form"
+                                data-filter
+                                role="search"
+                                aria-label="Filtros de Ferramentas"
+                                hidden
+                            >
+                                <div class="field sidebar-search">
+                                    <label for="busca-lista">Buscar neste departamento</label
+                                    ><input
+                                        type="search"
+                                        id="busca-lista"
+                                        name="q"
+                                        maxlength="100"
+                                        placeholder="Digite o nome do produto"
+                                    />
+                                </div>
+                                <details class="filter-group">
+                                    <summary>Categoria</summary>
+                                    <ul class="filter-options sidebar-links">
+                                        <li><a href="construcao.html">Construção</a></li>
+                                        <li><a href="hidraulica.html">Hidráulica</a></li>
+                                        <li>
+                                            <a href="ferramentas.html" aria-current="page"
+                                                >Ferramentas</a
+                                            >
+                                        </li>
+                                        <li><a href="jardinagem.html">Jardinagem</a></li>
+                                        <li><a href="agro.html">Agropecuária</a></li>
+                                        <li><a href="pets.html">Pets</a></li>
+                                    </ul>
+                                </details>
+                                <details class="filter-group" open>
+                                    <summary>Subcategoria</summary>
+                                    <div
+                                        class="filter-options"
+                                        data-options="kind"
+                                        data-option-extra="Ferramentas elétricas"
+                                    ></div>
+                                </details>
+                                <details class="filter-group">
+                                    <summary>Marca</summary>
+                                    <div class="filter-options" data-options="brand"></div>
+                                </details>
+                                <details class="filter-group">
+                                    <summary>Preço</summary>
+                                    <div class="filter-options price-range" data-price-range>
+                                        <div class="price-range-heading">
+                                            <label for="preco-maximo">Preço máximo</label
+                                            ><span data-price-value aria-hidden="true"></span>
+                                        </div>
+                                        <input id="preco-maximo" name="max" type="range" step="1" />
+                                        <div class="price-range-limits" aria-hidden="true">
+                                            <span data-price-min></span><span data-price-max></span>
+                                        </div>
+                                    </div>
+                                </details>
+                                <button type="reset" class="button outline sidebar-reset">
+                                    Limpar filtros
+                                </button>
+                            </form>
+                        </details>
+                    </aside>
+                    <div class="dept-results">
+                        <h2 id="catalogo">Produtos de Ferramentas</h2>
+                        <p class="note result-count" data-results role="status"></p>
+                        <p class="empty" data-empty hidden>
+                            Nenhum produto encontrado. Altere a busca ou limpe os filtros.
+                        </p>
+                        <ul class="cards department-cards" data-list>
+                            <li
+                                class="product-card"
+                                data-produto
+                                data-id="143"
+                                data-cat="ferramentas"
+                                data-brand=""
+                                data-kind="Ferramentas de pedreiro"
+                                data-use="Movimentação"
+                                data-cent="1680"
+                            >
+                                <a href="produtos/143.html" class="product-link">
+                                    <img
+                                        src="imagens/balde.jpg"
+                                        alt=""
+                                        width="360"
+                                        height="240"
+                                        loading="lazy"
+                                    />
+                                    <span class="product-info"
+                                        ><strong>Balde de pedreiro 12 L</strong
+                                        ><span class="price">R$ 16,80</span></span
+                                    >
+                                </a>
+                            </li>
+                            <li
+                                class="product-card"
+                                data-produto
+                                data-id="6567"
+                                data-cat="ferramentas"
+                                data-brand="Atlas"
+                                data-kind="Ferramentas de pedreiro"
+                                data-use="Assentar"
+                                data-cent="1890"
+                            >
+                                <a href="produtos/6567.html" class="product-link">
+                                    <img
+                                        src="imagens/colher.jpg"
+                                        alt=""
+                                        width="360"
+                                        height="240"
+                                        loading="lazy"
+                                    />
+                                    <span class="product-info"
+                                        ><strong>Colher de pedreiro 8″</strong
+                                        ><span class="price">R$ 18,90</span></span
+                                    >
+                                </a>
+                            </li>
+                            <li
+                                class="product-card"
+                                data-produto
+                                data-id="5936"
+                                data-cat="ferramentas"
+                                data-brand="Vonder"
+                                data-kind="Medição"
+                                data-use="Medir"
+                                data-cent="1890"
+                            >
+                                <a href="produtos/5936.html" class="product-link">
+                                    <img
+                                        src="imagens/trena.jpg"
+                                        alt=""
+                                        width="360"
+                                        height="240"
+                                        loading="lazy"
+                                    />
+                                    <span class="product-info"
+                                        ><strong>Trena 5 m</strong
+                                        ><span class="price">R$ 18,90</span></span
+                                    >
+                                </a>
+                            </li>
+                            <li
+                                class="product-card"
+                                data-produto
+                                data-id="5398"
+                                data-cat="ferramentas"
+                                data-brand="Fertak"
+                                data-kind="Corte"
+                                data-use="Cortar"
+                                data-cent="525"
+                            >
+                                <a href="produtos/5398.html" class="product-link">
+                                    <img
+                                        src="imagens/estilete.jpg"
+                                        alt=""
+                                        width="360"
+                                        height="240"
+                                        loading="lazy"
+                                    />
+                                    <span class="product-info"
+                                        ><strong>Estilete 18 mm</strong
+                                        ><span class="price">R$ 5,25</span></span
+                                    >
+                                </a>
+                            </li>
+                            <li
+                                class="product-card"
+                                data-produto
+                                data-id="5383"
+                                data-cat="ferramentas"
+                                data-brand="Fertak"
+                                data-kind="Alicates"
+                                data-use="Apertar"
+                                data-cent="2940"
+                            >
+                                <a href="produtos/5383.html" class="product-link">
+                                    <img
+                                        src="imagens/alicate.jpg"
+                                        alt=""
+                                        width="360"
+                                        height="240"
+                                        loading="lazy"
+                                    />
+                                    <span class="product-info"
+                                        ><strong>Alicate universal 8″</strong
+                                        ><span class="price">R$ 29,40</span></span
+                                    >
+                                </a>
+                            </li>
+                            <li
+                                class="product-card"
+                                data-produto
+                                data-id="2819"
+                                data-cat="ferramentas"
+                                data-brand="Fertak"
+                                data-kind="Martelos"
+                                data-use="Fixar"
+                                data-cent="5040"
+                            >
+                                <a href="produtos/2819.html" class="product-link">
+                                    <img
+                                        src="imagens/martelo.jpg"
+                                        alt=""
+                                        width="360"
+                                        height="240"
+                                        loading="lazy"
+                                    />
+                                    <span class="product-info"
+                                        ><strong>Martelo unha 23 mm</strong
+                                        ><span class="price">R$ 50,40</span></span
+                                    >
+                                </a>
+                            </li>
+                            <li
+                                class="product-card"
+                                data-produto
+                                data-id="1979"
+                                data-cat="ferramentas"
+                                data-brand="Vonder"
+                                data-kind="Corte"
+                                data-use="Cortar"
+                                data-cent="5040"
+                            >
+                                <a href="produtos/1979.html" class="product-link">
+                                    <img
+                                        src="imagens/arco.jpg"
+                                        alt=""
+                                        width="360"
+                                        height="240"
+                                        loading="lazy"
+                                    />
+                                    <span class="product-info"
+                                        ><strong>Arco de serra 12″</strong
+                                        ><span class="price">R$ 50,40</span></span
+                                    >
+                                </a>
+                            </li>
+                            <li
+                                class="product-card"
+                                data-produto
+                                data-id="3526"
+                                data-cat="ferramentas"
+                                data-brand="Nove54"
+                                data-kind="Chaves"
+                                data-use="Apertar"
+                                data-cent="483"
+                            >
+                                <a href="produtos/3526.html" class="product-link">
+                                    <img
+                                        src="imagens/phillips.jpg"
+                                        alt=""
+                                        width="360"
+                                        height="240"
+                                        loading="lazy"
+                                    />
+                                    <span class="product-info"
+                                        ><strong>Chave Phillips 1/8 × 2″</strong
+                                        ><span class="price">R$ 4,83</span></span
+                                    >
+                                </a>
+                            </li>
+                            <li
+                                class="product-card"
+                                data-produto
+                                data-id="4716"
+                                data-cat="ferramentas"
+                                data-brand="Black+Decker"
+                                data-kind="Ferramentas elétricas"
+                                data-search-kind="Ferramentas elétricas Black Decker BES41200-BR"
+                                data-cent="34440"
+                            >
+                                <a href="produtos/4716.html" class="product-link">
+                                    <img
+                                        src="imagens/4716-serra-marmore-black-decker.jpg"
+                                        alt=""
+                                        width="360"
+                                        height="240"
+                                        loading="lazy"
+                                    />
+                                    <span class="product-info"
+                                        ><strong>Serra mármore 1.200 W 127 V</strong
+                                        ><span class="price">R$ 344,40</span></span
+                                    >
+                                </a>
+                            </li>
+                            <li
+                                class="product-card"
+                                data-produto
+                                data-id="6595"
+                                data-cat="ferramentas"
+                                data-brand="Vonder"
+                                data-kind="Ferramentas elétricas"
+                                data-search-kind="Ferramentas elétricas Vonder PFV 074"
+                                data-cent="39480"
+                            >
+                                <a href="produtos/6595.html" class="product-link">
+                                    <img
+                                        src="imagens/6595-parafusadeira-vonder.jpg"
+                                        alt=""
+                                        width="360"
+                                        height="240"
+                                        loading="lazy"
+                                    />
+                                    <span class="product-info"
+                                        ><strong>Furadeira/parafusadeira 12 V PFV 074</strong
+                                        ><span class="price">R$ 394,80</span></span
+                                    >
+                                </a>
+                            </li>
+                        </ul>
+                        <div class="more-row">
+                            <button class="button" type="button" data-more hidden>
+                                Ver mais <span aria-hidden="true">⌄</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- Rodapé: informações e créditos -->
+        <footer class="site-footer">
+            <div class="shell">
+                <div class="footer-grid">
+                    <div>
+                        <strong>Agrolar | Agro e Construção</strong>
+                        <p>Sinop, MT</p>
+                    </div>
+                    <address>Av. Avaliação Nota Dez<br />Contato: 6691010-1010</address>
+                </div>
+                <p class="credits">Todos os direitos reservados @Glau e João.</p>
+            </div>
+        </footer>
+    </body>
+</html>

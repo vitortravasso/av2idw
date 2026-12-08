@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="pt-BR">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <meta
+            name="description"
+            content="Agrolar, catálogo e orçamento demonstrativos para Introdução ao Desenvolvimento Web."
+        />
+        <title>Carrinho | Agrolar</title>
+        <link rel="stylesheet" href="css/estilos.css" />
+        <script src="js/catalogo.js" defer></script>
+        <script src="js/main.js" defer></script>
+    </head>
+    <body data-prefix="">
+        <a class="skip" href="#conteudo">Pular para o conteúdo</a>
+
+        <!-- Cabeçalho: marca, busca e navegação -->
+        <header class="site-header">
+            <div class="shell topbar">
+                <a class="brand" href="index.html" aria-label="Agrolar, página inicial"
+                    ><span class="brand-mark" aria-hidden="true"
+                        ><svg viewBox="0 0 48 48" width="30" height="30">
+                            <path
+                                fill="currentColor"
+                                d="M44 4C36 12 23 10 15 19 9 25 8 32 6 42c7-7 16-15 29-24-8 9-18 16-25 25 8-5 19-5 25-11 7-7 9-15 9-28Z"
+                            /></svg></span
+                    ><span class="brand-copy"
+                        ><strong>AGROLAR</strong><small>AGRO E CONSTRUÇÃO</small></span
+                    ></a
+                >
+                <form
+                    class="global-search"
+                    role="search"
+                    aria-label="Busca geral"
+                    action="busca.html"
+                    method="get"
+                >
+                    <label for="busca-geral" class="sr-only">Buscar materiais e produtos</label
+                    ><input
+                        id="busca-geral"
+                        name="q"
+                        type="search"
+                        maxlength="100"
+                        placeholder="Buscar materiais e produtos"
+                    /><button type="submit" aria-label="Buscar">
+                        <svg
+                            class="icon"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="1.55"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            aria-hidden="true"
+                        >
+                            <circle cx="10.5" cy="10.5" r="5.5" />
+                            <path d="m15 15 4.5 4.5" />
+                        </svg>
+                    </button>
+                </form>
+                <div class="top-actions">
+                    <a class="button top-quote" href="orcamento.html">Pedir orçamento</a
+                    ><a class="cart-link" href="carrinho.html" aria-current="page" aria-label="Carrinho"
+                        ><svg
+                            class="icon"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="1.55"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            aria-hidden="true"
+                        >
+                            <path d="M3 4h3l2.5 10H19l2-7H7m2 11h.01M18 18h.01" />
+                            <circle cx="9" cy="19" r="1" />
+                            <circle cx="18" cy="19" r="1" /></svg
+                        ><span data-cart-count hidden>0</span></a
+                    >
+                </div>
+            </div>
+            <div class="nav-band">
+                <nav class="shell market-nav" aria-label="Navegação principal">
+                    <details class="category-menu">
+                        <summary>Categorias</summary>
+                        <ul>
+                            <li><a href="construcao.html">Construção</a></li>
+                            <li><a href="hidraulica.html">Hidráulica</a></li>
+                            <li><a href="ferramentas.html">Ferramentas</a></li>
+                            <li><a href="jardinagem.html">Jardinagem</a></li>
+                            <li><a href="agro.html">Agropecuária</a></li>
+                            <li><a href="pets.html">Pets</a></li>
+                        </ul>
+                    </details>
+                    <a class="nav-category" href="construcao.html">Construção</a>
+                    <a class="nav-category" href="hidraulica.html">Hidráulica</a>
+                    <a class="nav-category" href="ferramentas.html">Ferramentas</a>
+                    <a class="nav-category" href="jardinagem.html">Jardinagem</a>
+                    <a class="nav-category" href="agro.html">Agropecuária</a>
+                    <a class="nav-category" href="pets.html">Pets</a>
+                    <a href="ofertas.html">Ofertas</a><a href="contato.html">Contato</a>
+                    <a class="nav-favorites" href="favoritos.html"
+                        ><svg class="nav-heart" viewBox="0 0 24 24" aria-hidden="true">
+                            <path
+                                d="M12 21S3 15.4 3 8.9a4.9 4.9 0 0 1 9-2.7 4.9 4.9 0 0 1 9 2.7C21 15.4 12 21 12 21Z"
+                            /></svg
+                        ><span>Meus Favoritos</span></a
+                    >
+                </nav>
+            </div>
+        </header>
+
+        <!-- Conteúdo principal da página -->
+        <main id="conteudo" tabindex="-1">
+            <nav class="shell breadcrumb" aria-label="Caminho da página">
+                <ol>
+                    <li><a href="index.html">Início</a></li>
+                    <li aria-current="page">Carrinho</li>
+                </ol>
+            </nav>
+            <section class="title-band">
+                <div class="shell"><h1>Carrinho</h1></div>
+            </section>
+            <section class="shell section cart-page" aria-label="Resumo e itens do carrinho">
+                <noscript
+                    ><p class="empty">Ative o JavaScript do navegador para usar o carrinho.</p></noscript
+                >
+                <p class="sr-only" id="status-carrinho" role="status"></p>
+                <div class="empty cart-empty" id="carrinho-vazio" hidden>
+                    <h2>Seu carrinho está vazio</h2>
+                    <p>Escolha produtos para montar um orçamento.</p>
+                    <a class="button" href="index.html">Escolher produtos</a>
+                </div>
+                <div class="cart-layout" id="carrinho-layout" hidden>
+                    <section class="cart-items" aria-labelledby="itens-orcamento">
+                        <h2 id="itens-orcamento">Itens do carrinho</h2>
+                        <ul id="itens-carrinho"></ul>
+                        <a class="button outline choose-more" href="index.html"
+                            >Escolher mais produtos</a
+                        >
+                    </section>
+                    <aside class="cart-summary" aria-labelledby="resumo-orcamento">
+                        <h2 id="resumo-orcamento">Escolha como pagar</h2>
+                        <p id="quantidade-total" class="cart-count"></p>
+                        <div class="payment-option" data-payment-box="pix">
+                            <div><span>No Pix</span><strong id="total-pix"></strong></div>
+                            <button
+                                class="button outline"
+                                type="button"
+                                data-payment="pix"
+                                aria-label="Adicionar Pix como forma de pagamento"
+                                aria-pressed="false"
+                            >
+                                Adicionar
+                            </button>
+                        </div>
+                        <div class="payment-option" data-payment-box="cartao">
+                            <div><span>No cartão</span><strong id="total-cartao"></strong></div>
+                            <button
+                                class="button outline"
+                                type="button"
+                                data-payment="cartao"
+                                aria-label="Adicionar cartão como forma de pagamento"
+                                aria-pressed="false"
+                            >
+                                Adicionar
+                            </button>
+                        </div>
+                        <button
+                            class="button"
+                            id="finalizar"
+                            type="button"
+                            aria-describedby="ajuda-pagamento"
+                            disabled
+                        >
+                            Finalizar Compra
+                        </button>
+                        <p class="note payment-help" id="ajuda-pagamento">
+                            Escolha uma forma de pagamento para finalizar.
+                        </p>
+                    </aside>
+                </div>
+                <section
+                    class="cart-final"
+                    id="resumo-final"
+                    hidden
+                    tabindex="-1"
+                    aria-labelledby="titulo-resumo-final"
+                >
+                    <div>
+                        <h2 id="titulo-resumo-final">Orçamento pronto</h2>
+                        <p>Pagamento escolhido: <strong id="resumo-pagamento"></strong></p>
+                    </div>
+                    <p class="final-total">
+                        <span>Total do orçamento</span><strong id="resumo-total"></strong>
+                    </p>
+                    <ul id="resumo-itens"></ul>
+                    <button class="button outline" type="button" id="imprimir">Imprimir resumo</button>
+                </section>
+            </section>
+        </main>
+
+        <!-- Rodapé: informações e créditos -->
+        <footer class="site-footer">
+            <div class="shell">
+                <div class="footer-grid">
+                    <div>
+                        <strong>Agrolar | Agro e Construção</strong>
+                        <p>Sinop, MT</p>
+                    </div>
+                    <address>Av. Avaliação Nota Dez<br />Contato: 6691010-1010</address>
+                </div>
+                <p class="credits">Todos os direitos reservados @Glau e João.</p>
+            </div>
+        </footer>
+    </body>
+</html>

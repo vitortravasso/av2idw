@@ -1,0 +1,403 @@
+<!doctype html>
+<html lang="pt-BR">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <meta
+            name="description"
+            content="Agrolar, catálogo e orçamento demonstrativos para Introdução ao Desenvolvimento Web."
+        />
+        <title>Início | Agrolar</title>
+        <link rel="stylesheet" href="css/estilos.css" />
+        <script src="js/catalogo.js" defer></script>
+        <script src="js/main.js" defer></script>
+    </head>
+    <body data-prefix="">
+        <a class="skip" href="#conteudo">Pular para o conteúdo</a>
+
+        <!-- Cabeçalho: marca, busca e navegação -->
+        <header class="site-header">
+            <div class="shell topbar">
+                <a class="brand" href="index.html" aria-label="Agrolar, página inicial"
+                    ><span class="brand-mark" aria-hidden="true"
+                        ><svg viewBox="0 0 48 48" width="30" height="30">
+                            <path
+                                fill="currentColor"
+                                d="M44 4C36 12 23 10 15 19 9 25 8 32 6 42c7-7 16-15 29-24-8 9-18 16-25 25 8-5 19-5 25-11 7-7 9-15 9-28Z"
+                            /></svg></span
+                    ><span class="brand-copy"
+                        ><strong>AGROLAR</strong><small>AGRO E CONSTRUÇÃO</small></span
+                    ></a
+                >
+                <form
+                    class="global-search"
+                    role="search"
+                    aria-label="Busca geral"
+                    action="busca.html"
+                    method="get"
+                >
+                    <label for="busca-geral" class="sr-only">Buscar materiais e produtos</label
+                    ><input
+                        id="busca-geral"
+                        name="q"
+                        type="search"
+                        maxlength="100"
+                        placeholder="Buscar materiais e produtos"
+                    /><button type="submit" aria-label="Buscar">
+                        <svg
+                            class="icon"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="1.55"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            aria-hidden="true"
+                        >
+                            <circle cx="10.5" cy="10.5" r="5.5" />
+                            <path d="m15 15 4.5 4.5" />
+                        </svg>
+                    </button>
+                </form>
+                <div class="top-actions">
+                    <a class="button top-quote" href="orcamento.html">Pedir orçamento</a
+                    ><a class="cart-link" href="carrinho.html" aria-label="Carrinho"
+                        ><svg
+                            class="icon"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="1.55"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            aria-hidden="true"
+                        >
+                            <path d="M3 4h3l2.5 10H19l2-7H7m2 11h.01M18 18h.01" />
+                            <circle cx="9" cy="19" r="1" />
+                            <circle cx="18" cy="19" r="1" /></svg
+                        ><span data-cart-count hidden>0</span></a
+                    >
+                </div>
+            </div>
+            <div class="nav-band">
+                <nav class="shell market-nav" aria-label="Navegação principal">
+                    <details class="category-menu">
+                        <summary>Categorias</summary>
+                        <ul>
+                            <li><a href="construcao.html">Construção</a></li>
+                            <li><a href="hidraulica.html">Hidráulica</a></li>
+                            <li><a href="ferramentas.html">Ferramentas</a></li>
+                            <li><a href="jardinagem.html">Jardinagem</a></li>
+                            <li><a href="agro.html">Agropecuária</a></li>
+                            <li><a href="pets.html">Pets</a></li>
+                        </ul>
+                    </details>
+                    <a class="nav-category" href="construcao.html">Construção</a>
+                    <a class="nav-category" href="hidraulica.html">Hidráulica</a>
+                    <a class="nav-category" href="ferramentas.html">Ferramentas</a>
+                    <a class="nav-category" href="jardinagem.html">Jardinagem</a>
+                    <a class="nav-category" href="agro.html">Agropecuária</a>
+                    <a class="nav-category" href="pets.html">Pets</a>
+                    <a href="ofertas.html">Ofertas</a><a href="contato.html">Contato</a>
+                    <a class="nav-favorites" href="favoritos.html"
+                        ><svg class="nav-heart" viewBox="0 0 24 24" aria-hidden="true">
+                            <path
+                                d="M12 21S3 15.4 3 8.9a4.9 4.9 0 0 1 9-2.7 4.9 4.9 0 0 1 9 2.7C21 15.4 12 21 12 21Z"
+                            /></svg
+                        ><span>Meus Favoritos</span></a
+                    >
+                </nav>
+            </div>
+        </header>
+
+        <!-- Conteúdo principal da página -->
+        <main id="conteudo" tabindex="-1">
+            <section class="hero-home">
+                <div class="shell">
+                    <h1>Agrolar| Agro e Construção</h1>
+                    <p>Tudo em um só endereço, no seu caminho</p>
+                </div>
+            </section>
+            <section class="departments" aria-label="Compre por departamento">
+                <ul class="shell">
+                    <li>
+                        <a href="construcao.html"
+                            ><svg
+                                class="icon"
+                                viewBox="0 0 24 24"
+                                fill="none"
+                                stroke="currentColor"
+                                stroke-width="1.55"
+                                stroke-linecap="round"
+                                stroke-linejoin="round"
+                                aria-hidden="true"
+                            >
+                                <path d="M3 14h18v5H3zM7 9h10v5M12 14v5M9 4h6v5" /></svg
+                            ><span>Construção</span><span aria-hidden="true">→</span></a
+                        >
+                    </li>
+                    <li>
+                        <a href="hidraulica.html"
+                            ><svg
+                                class="icon"
+                                viewBox="0 0 24 24"
+                                fill="none"
+                                stroke="currentColor"
+                                stroke-width="1.55"
+                                stroke-linecap="round"
+                                stroke-linejoin="round"
+                                aria-hidden="true"
+                            >
+                                <path
+                                    d="M8 6h8M12 6V4M9 9h9l3 3v3h-5v-2H6v2H3v-5h6zM17 17c2 2 2 4 0 4s-2-2 0-4Z"
+                                /></svg
+                            ><span>Hidráulica</span><span aria-hidden="true">→</span></a
+                        >
+                    </li>
+                    <li>
+                        <a href="ferramentas.html"
+                            ><svg
+                                class="icon"
+                                viewBox="0 0 24 24"
+                                fill="none"
+                                stroke="currentColor"
+                                stroke-width="1.55"
+                                stroke-linecap="round"
+                                stroke-linejoin="round"
+                                aria-hidden="true"
+                            >
+                                <path
+                                    d="m14 11-8 8-2-2 8-8a5 5 0 0 1 6-6l-3 3 3 3 3-3a5 5 0 0 1-7 5ZM7 4l4 4m4 6 5 5"
+                                /></svg
+                            ><span>Ferramentas</span><span aria-hidden="true">→</span></a
+                        >
+                    </li>
+                    <li>
+                        <a href="jardinagem.html"
+                            ><svg
+                                class="icon"
+                                viewBox="0 0 24 24"
+                                fill="none"
+                                stroke="currentColor"
+                                stroke-width="1.55"
+                                stroke-linecap="round"
+                                stroke-linejoin="round"
+                                aria-hidden="true"
+                            >
+                                <path
+                                    d="M5 15h14l-2 6H7zM12 15V8M12 9C12 5 9 3 4 3c0 5 3 7 8 6Zm0 2c0-4 3-6 8-6 0 5-3 7-8 6Z"
+                                /></svg
+                            ><span>Jardinagem</span><span aria-hidden="true">→</span></a
+                        >
+                    </li>
+                    <li>
+                        <a href="agro.html"
+                            ><svg
+                                class="icon"
+                                viewBox="0 0 24 24"
+                                fill="none"
+                                stroke="currentColor"
+                                stroke-width="1.55"
+                                stroke-linecap="round"
+                                stroke-linejoin="round"
+                                aria-hidden="true"
+                            >
+                                <path
+                                    d="M12 21v-8M12 15C5 15 3 11 3 6c6 0 9 3 9 9Zm0-2c0-5 3-9 9-9 0 6-3 9-9 9Z"
+                                /></svg
+                            ><span>Agropecuária</span><span aria-hidden="true">→</span></a
+                        >
+                    </li>
+                    <li>
+                        <a href="pets.html"
+                            ><svg
+                                class="icon"
+                                viewBox="0 0 24 24"
+                                fill="none"
+                                stroke="currentColor"
+                                stroke-width="1.55"
+                                stroke-linecap="round"
+                                stroke-linejoin="round"
+                                aria-hidden="true"
+                            >
+                                <path d="M8 13c-4 3-3 7 1 7l3-1 3 1c4 0 5-4 1-7-2-2-6-2-8 0Z" />
+                                <ellipse cx="5.5" cy="9" rx="1.5" ry="2" />
+                                <ellipse cx="10" cy="5.5" rx="1.5" ry="2" />
+                                <ellipse cx="14.5" cy="5.5" rx="1.5" ry="2" />
+                                <ellipse cx="19" cy="9" rx="1.5" ry="2" /></svg
+                            ><span>Pets</span><span aria-hidden="true">→</span></a
+                        >
+                    </li>
+                </ul>
+            </section>
+            <section class="shell section offer-section" aria-labelledby="ofertas-inicio">
+                <div class="offer-box">
+                    <div class="section-head">
+                        <h2 id="ofertas-inicio">Ofertas em destaque</h2>
+                        <a href="ofertas.html">Ver todas as ofertas <span aria-hidden="true">→</span></a>
+                    </div>
+                    <ul class="cards offer-cards">
+                        <li class="product-card compact-card">
+                            <a href="produtos/549.html" class="product-link">
+                                <img
+                                    src="imagens/joelho.jpg"
+                                    alt=""
+                                    width="360"
+                                    height="240"
+                                    loading="lazy"
+                                />
+                                <span class="product-info"
+                                    ><strong>Joelho 90° para esgoto DN 100</strong
+                                    ><span class="price">R$ 7,98</span></span
+                                >
+                            </a>
+                        </li>
+                        <li class="product-card compact-card">
+                            <a href="produtos/527.html" class="product-link">
+                                <img
+                                    src="imagens/registro.jpg"
+                                    alt=""
+                                    width="360"
+                                    height="240"
+                                    loading="lazy"
+                                />
+                                <span class="product-info"
+                                    ><strong>Registro esfera 25 mm</strong
+                                    ><span class="price">R$ 10,29</span></span
+                                >
+                            </a>
+                        </li>
+                        <li class="product-card compact-card">
+                            <a href="produtos/5383.html" class="product-link">
+                                <img
+                                    src="imagens/alicate.jpg"
+                                    alt=""
+                                    width="360"
+                                    height="240"
+                                    loading="lazy"
+                                />
+                                <span class="product-info"
+                                    ><strong>Alicate universal 8″</strong
+                                    ><span class="price">R$ 29,40</span></span
+                                >
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </section>
+            <section class="shell section" aria-labelledby="destaques">
+                <h2 id="destaques">Destaques do catálogo</h2>
+                <ul class="cards home-cards">
+                    <li class="product-card">
+                        <a href="produtos/1303.html" class="product-link">
+                            <img
+                                src="imagens/1303-argamassa-ac-i.jpg"
+                                alt=""
+                                width="360"
+                                height="240"
+                                loading="lazy"
+                            />
+                            <span class="product-info"
+                                ><strong>Argamassa AC I 20 kg</strong
+                                ><span class="price">R$ 23,10</span></span
+                            >
+                        </a>
+                    </li>
+                    <li class="product-card">
+                        <a href="produtos/5936.html" class="product-link">
+                            <img
+                                src="imagens/trena.jpg"
+                                alt=""
+                                width="360"
+                                height="240"
+                                loading="lazy"
+                            />
+                            <span class="product-info"
+                                ><strong>Trena 5 m</strong><span class="price">R$ 18,90</span></span
+                            >
+                        </a>
+                    </li>
+                    <li class="product-card">
+                        <a href="produtos/3366.html" class="product-link">
+                            <img
+                                src="imagens/sifonada.jpg"
+                                alt=""
+                                width="360"
+                                height="240"
+                                loading="lazy"
+                            />
+                            <span class="product-info"
+                                ><strong>Caixa sifonada quadrada</strong
+                                ><span class="price">R$ 25,20</span></span
+                            >
+                        </a>
+                    </li>
+                </ul>
+            </section>
+            <section class="shell section" aria-labelledby="mais-vendidos">
+                <h2 id="mais-vendidos">Produtos mais vendidos</h2>
+                <ul class="cards home-cards">
+                    <li class="product-card">
+                        <a href="produtos/1278.html" class="product-link">
+                            <img
+                                src="imagens/carrinho.jpg"
+                                alt=""
+                                width="360"
+                                height="240"
+                                loading="lazy"
+                            />
+                            <span class="product-info"
+                                ><strong>Carrinho de mão 60 L</strong
+                                ><span class="price">R$ 207,90</span></span
+                            >
+                        </a>
+                    </li>
+                    <li class="product-card">
+                        <a href="produtos/215.html" class="product-link">
+                            <img
+                                src="imagens/caixa.jpg"
+                                alt=""
+                                width="360"
+                                height="240"
+                                loading="lazy"
+                            />
+                            <span class="product-info"
+                                ><strong>Caixa d’água 500 L</strong
+                                ><span class="price">R$ 312,90</span></span
+                            >
+                        </a>
+                    </li>
+                    <li class="product-card">
+                        <a href="produtos/4530-4529.html" class="product-link">
+                            <img
+                                src="imagens/bacia.jpg"
+                                alt=""
+                                width="360"
+                                height="240"
+                                loading="lazy"
+                            />
+                            <span class="product-info"
+                                ><strong>Bacia com caixa acoplada Sabará</strong
+                                ><span class="price">R$ 573,30</span></span
+                            >
+                        </a>
+                    </li>
+                </ul>
+            </section>
+        </main>
+
+        <!-- Rodapé: informações e créditos -->
+        <footer class="site-footer">
+            <div class="shell">
+                <div class="footer-grid">
+                    <div>
+                        <strong>Agrolar | Agro e Construção</strong>
+                        <p>Sinop, MT</p>
+                    </div>
+                    <address>Av. Avaliação Nota Dez<br />Contato: 6691010-1010</address>
+                </div>
+                <p class="credits">Todos os direitos reservados @Glau e João.</p>
+            </div>
+        </footer>
+    </body>
+</html>

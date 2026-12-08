@@ -1,0 +1,422 @@
+<!doctype html>
+<html lang="pt-BR">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <meta
+            name="description"
+            content="Agrolar, catálogo e orçamento demonstrativos para Introdução ao Desenvolvimento Web."
+        />
+        <title>Construção | Agrolar</title>
+        <link rel="stylesheet" href="css/estilos.css" />
+        <script src="js/catalogo.js" defer></script>
+        <script src="js/main.js" defer></script>
+    </head>
+    <body data-prefix="">
+        <a class="skip" href="#conteudo">Pular para o conteúdo</a>
+
+        <!-- Cabeçalho: marca, busca e navegação -->
+        <header class="site-header">
+            <div class="shell topbar">
+                <a class="brand" href="index.html" aria-label="Agrolar, página inicial"
+                    ><span class="brand-mark" aria-hidden="true"
+                        ><svg viewBox="0 0 48 48" width="30" height="30">
+                            <path
+                                fill="currentColor"
+                                d="M44 4C36 12 23 10 15 19 9 25 8 32 6 42c7-7 16-15 29-24-8 9-18 16-25 25 8-5 19-5 25-11 7-7 9-15 9-28Z"
+                            /></svg></span
+                    ><span class="brand-copy"
+                        ><strong>AGROLAR</strong><small>AGRO E CONSTRUÇÃO</small></span
+                    ></a
+                >
+                <form
+                    class="global-search"
+                    role="search"
+                    aria-label="Busca geral"
+                    action="busca.html"
+                    method="get"
+                >
+                    <label for="busca-geral" class="sr-only">Buscar materiais e produtos</label
+                    ><input
+                        id="busca-geral"
+                        name="q"
+                        type="search"
+                        maxlength="100"
+                        placeholder="Buscar materiais e produtos"
+                    /><button type="submit" aria-label="Buscar">
+                        <svg
+                            class="icon"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="1.55"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            aria-hidden="true"
+                        >
+                            <circle cx="10.5" cy="10.5" r="5.5" />
+                            <path d="m15 15 4.5 4.5" />
+                        </svg>
+                    </button>
+                </form>
+                <div class="top-actions">
+                    <a class="button top-quote" href="orcamento.html">Pedir orçamento</a
+                    ><a class="cart-link" href="carrinho.html" aria-label="Carrinho"
+                        ><svg
+                            class="icon"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="1.55"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            aria-hidden="true"
+                        >
+                            <path d="M3 4h3l2.5 10H19l2-7H7m2 11h.01M18 18h.01" />
+                            <circle cx="9" cy="19" r="1" />
+                            <circle cx="18" cy="19" r="1" /></svg
+                        ><span data-cart-count hidden>0</span></a
+                    >
+                </div>
+            </div>
+            <div class="nav-band">
+                <nav class="shell market-nav" aria-label="Navegação principal">
+                    <details class="category-menu">
+                        <summary>Categorias</summary>
+                        <ul>
+                            <li><a href="construcao.html" aria-current="page">Construção</a></li>
+                            <li><a href="hidraulica.html">Hidráulica</a></li>
+                            <li><a href="ferramentas.html">Ferramentas</a></li>
+                            <li><a href="jardinagem.html">Jardinagem</a></li>
+                            <li><a href="agro.html">Agropecuária</a></li>
+                            <li><a href="pets.html">Pets</a></li>
+                        </ul>
+                    </details>
+                    <a class="nav-category" href="construcao.html" aria-current="page">Construção</a>
+                    <a class="nav-category" href="hidraulica.html">Hidráulica</a>
+                    <a class="nav-category" href="ferramentas.html">Ferramentas</a>
+                    <a class="nav-category" href="jardinagem.html">Jardinagem</a>
+                    <a class="nav-category" href="agro.html">Agropecuária</a>
+                    <a class="nav-category" href="pets.html">Pets</a>
+                    <a href="ofertas.html">Ofertas</a><a href="contato.html">Contato</a>
+                    <a class="nav-favorites" href="favoritos.html"
+                        ><svg class="nav-heart" viewBox="0 0 24 24" aria-hidden="true">
+                            <path
+                                d="M12 21S3 15.4 3 8.9a4.9 4.9 0 0 1 9-2.7 4.9 4.9 0 0 1 9 2.7C21 15.4 12 21 12 21Z"
+                            /></svg
+                        ><span>Meus Favoritos</span></a
+                    >
+                </nav>
+            </div>
+        </header>
+
+        <!-- Conteúdo principal da página -->
+        <main id="conteudo" tabindex="-1">
+            <nav class="shell breadcrumb" aria-label="Caminho da página">
+                <ol>
+                    <li><a href="index.html">Início</a></li>
+                    <li aria-current="page">Construção</li>
+                </ol>
+            </nav>
+            <section class="dept-hero dept-construcao">
+                <div class="shell">
+                    <h1>Construção</h1>
+                    <p>Materiais essenciais para sua obra.</p>
+                </div>
+            </section>
+            <section
+                class="shell section catalog"
+                data-catalog
+                data-limit="4"
+                aria-labelledby="catalogo"
+            >
+                <div class="dept-layout">
+                    <aside class="dept-sidebar" aria-label="Filtros do departamento" data-sidebar hidden>
+                        <details class="sidebar-toggle" open>
+                            <summary><span>Filtros</span><small>Construção</small></summary>
+                            <p class="sidebar-caption" aria-hidden="true">Filtros</p>
+                            <form
+                                class="filter-box sidebar-form"
+                                data-filter
+                                role="search"
+                                aria-label="Filtros de Construção"
+                                hidden
+                            >
+                                <div class="field sidebar-search">
+                                    <label for="busca-lista">Buscar neste departamento</label
+                                    ><input
+                                        type="search"
+                                        id="busca-lista"
+                                        name="q"
+                                        maxlength="100"
+                                        placeholder="Digite o nome do produto"
+                                    />
+                                </div>
+                                <details class="filter-group">
+                                    <summary>Categoria</summary>
+                                    <ul class="filter-options sidebar-links">
+                                        <li>
+                                            <a href="construcao.html" aria-current="page">Construção</a>
+                                        </li>
+                                        <li><a href="hidraulica.html">Hidráulica</a></li>
+                                        <li><a href="ferramentas.html">Ferramentas</a></li>
+                                        <li><a href="jardinagem.html">Jardinagem</a></li>
+                                        <li><a href="agro.html">Agropecuária</a></li>
+                                        <li><a href="pets.html">Pets</a></li>
+                                    </ul>
+                                </details>
+                                <details class="filter-group" open>
+                                    <summary>Subcategoria</summary>
+                                    <div class="filter-options" data-options="kind"></div>
+                                </details>
+                                <details class="filter-group">
+                                    <summary>Marca</summary>
+                                    <div class="filter-options" data-options="brand"></div>
+                                </details>
+                                <details class="filter-group">
+                                    <summary>Preço</summary>
+                                    <div class="filter-options price-range" data-price-range>
+                                        <div class="price-range-heading">
+                                            <label for="preco-maximo">Preço máximo</label
+                                            ><span data-price-value aria-hidden="true"></span>
+                                        </div>
+                                        <input id="preco-maximo" name="max" type="range" step="1" />
+                                        <div class="price-range-limits" aria-hidden="true">
+                                            <span data-price-min></span><span data-price-max></span>
+                                        </div>
+                                    </div>
+                                </details>
+                                <button type="reset" class="button outline sidebar-reset">
+                                    Limpar filtros
+                                </button>
+                            </form>
+                        </details>
+                    </aside>
+                    <div class="dept-results">
+                        <h2 id="catalogo">Produtos de Construção</h2>
+                        <p class="note result-count" data-results role="status"></p>
+                        <p class="empty" data-empty hidden>
+                            Nenhum produto encontrado. Altere a busca ou limpe os filtros.
+                        </p>
+                        <ul class="cards department-cards" data-list>
+                            <li
+                                class="product-card"
+                                data-produto
+                                data-id="1303"
+                                data-cat="construcao"
+                                data-brand="Canaã"
+                                data-kind="Argamassas e cimentos"
+                                data-search-kind="Argamassas"
+                                data-use="Assentamento"
+                                data-cent="2310"
+                            >
+                                <a href="produtos/1303.html" class="product-link">
+                                    <img
+                                        src="imagens/1303-argamassa-ac-i.jpg"
+                                        alt=""
+                                        width="360"
+                                        height="240"
+                                        loading="lazy"
+                                    />
+                                    <span class="product-info"
+                                        ><strong>Argamassa AC I 20 kg</strong
+                                        ><span class="price">R$ 23,10</span></span
+                                    >
+                                </a>
+                            </li>
+                            <li
+                                class="product-card"
+                                data-produto
+                                data-id="1278"
+                                data-cat="construcao"
+                                data-brand="Fischer"
+                                data-use="Movimentação"
+                                data-cent="20790"
+                            >
+                                <a href="produtos/1278.html" class="product-link">
+                                    <img
+                                        src="imagens/carrinho.jpg"
+                                        alt=""
+                                        width="360"
+                                        height="240"
+                                        loading="lazy"
+                                    />
+                                    <span class="product-info"
+                                        ><strong>Carrinho de mão 60 L</strong
+                                        ><span class="price">R$ 207,90</span></span
+                                    >
+                                </a>
+                            </li>
+                            <li
+                                class="product-card"
+                                data-produto
+                                data-id="3609"
+                                data-cat="construcao"
+                                data-brand="Atlas"
+                                data-kind="Pintura"
+                                data-use="Acabamento"
+                                data-cent="609"
+                            >
+                                <a href="produtos/3609.html" class="product-link">
+                                    <img
+                                        src="imagens/rolo.jpg"
+                                        alt=""
+                                        width="360"
+                                        height="240"
+                                        loading="lazy"
+                                    />
+                                    <span class="product-info"
+                                        ><strong>Rolo de pintura Atlas 5 cm</strong
+                                        ><span class="price">R$ 6,09</span></span
+                                    >
+                                </a>
+                            </li>
+                            <li
+                                class="product-card"
+                                data-produto
+                                data-id="5512"
+                                data-cat="construcao"
+                                data-brand="Pisocryl"
+                                data-kind="Pintura"
+                                data-use="Acabamento"
+                                data-cent="28980"
+                            >
+                                <a href="produtos/5512.html" class="product-link">
+                                    <img
+                                        src="imagens/5512-pisocryl.jpg"
+                                        alt=""
+                                        width="360"
+                                        height="240"
+                                        loading="lazy"
+                                    />
+                                    <span class="product-info"
+                                        ><strong>Tinta para piso Pisocryl cinza 18 L</strong
+                                        ><span class="price">R$ 289,80</span></span
+                                    >
+                                </a>
+                            </li>
+                            <li
+                                class="product-card"
+                                data-produto
+                                data-id="6783"
+                                data-cat="construcao"
+                                data-brand="Coral"
+                                data-kind="Pintura"
+                                data-use="Acabamento"
+                                data-cent="5040"
+                            >
+                                <a href="produtos/6783.html" class="product-link">
+                                    <img
+                                        src="imagens/6783-coralar.jpg"
+                                        alt=""
+                                        width="360"
+                                        height="240"
+                                        loading="lazy"
+                                    />
+                                    <span class="product-info"
+                                        ><strong>Tinta acrílica Coralar Oceano 3,6 L</strong
+                                        ><span class="price">R$ 50,40</span></span
+                                    >
+                                </a>
+                            </li>
+                            <li
+                                class="product-card"
+                                data-produto
+                                data-id="1304"
+                                data-cat="construcao"
+                                data-brand="Canaã"
+                                data-kind="Argamassas e cimentos"
+                                data-search-kind="Argamassas"
+                                data-use="Assentamento"
+                                data-cent="2940"
+                            >
+                                <a href="produtos/1304.html" class="product-link">
+                                    <img
+                                        src="imagens/1304-argamassa-ac-ii.jpg"
+                                        alt=""
+                                        width="360"
+                                        height="240"
+                                        loading="lazy"
+                                    />
+                                    <span class="product-info"
+                                        ><strong>Argamassa AC II 20 kg</strong
+                                        ><span class="price">R$ 29,40</span></span
+                                    >
+                                </a>
+                            </li>
+                            <li
+                                class="product-card"
+                                data-produto
+                                data-id="2064"
+                                data-cat="construcao"
+                                data-brand="Canaã"
+                                data-kind="Argamassas e cimentos"
+                                data-search-kind="Argamassas"
+                                data-use="Assentamento"
+                                data-cent="3360"
+                            >
+                                <a href="produtos/2064.html" class="product-link">
+                                    <img
+                                        src="imagens/2064-argamassa-ac-iii.jpg"
+                                        alt=""
+                                        width="360"
+                                        height="240"
+                                        loading="lazy"
+                                    />
+                                    <span class="product-info"
+                                        ><strong>Argamassa AC III 20 kg</strong
+                                        ><span class="price">R$ 33,60</span></span
+                                    >
+                                </a>
+                            </li>
+                            <li
+                                class="product-card"
+                                data-produto
+                                data-id="1305"
+                                data-cat="construcao"
+                                data-brand=""
+                                data-kind="Argamassas e cimentos"
+                                data-search-kind="Massas para reboco"
+                                data-use="Reboco"
+                                data-cent="2310"
+                            >
+                                <a href="produtos/1305.html" class="product-link">
+                                    <img
+                                        src="imagens/massa-pronta.jpg"
+                                        alt=""
+                                        width="360"
+                                        height="240"
+                                        loading="lazy"
+                                    />
+                                    <span class="product-info"
+                                        ><strong>Massa pronta para reboco 20 kg</strong
+                                        ><span class="price">R$ 23,10</span></span
+                                    >
+                                </a>
+                            </li>
+                        </ul>
+                        <div class="more-row">
+                            <button class="button" type="button" data-more hidden>
+                                Ver mais <span aria-hidden="true">⌄</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- Rodapé: informações e créditos -->
+        <footer class="site-footer">
+            <div class="shell">
+                <div class="footer-grid">
+                    <div>
+                        <strong>Agrolar | Agro e Construção</strong>
+                        <p>Sinop, MT</p>
+                    </div>
+                    <address>Av. Avaliação Nota Dez<br />Contato: 6691010-1010</address>
+                </div>
+                <p class="credits">Todos os direitos reservados @Glau e João.</p>
+            </div>
+        </footer>
+    </body>
+</html>

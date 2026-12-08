@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="pt-BR">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <meta
+            name="description"
+            content="Agrolar, catálogo e orçamento demonstrativos para Introdução ao Desenvolvimento Web."
+        />
+        <title>Orçamento | Agrolar</title>
+        <link rel="stylesheet" href="css/estilos.css" />
+        <script src="js/catalogo.js" defer></script>
+        <script src="js/main.js" defer></script>
+    </head>
+    <body data-prefix="">
+        <a class="skip" href="#conteudo">Pular para o conteúdo</a>
+
+        <!-- Cabeçalho: marca, busca e navegação -->
+        <header class="site-header">
+            <div class="shell topbar">
+                <a class="brand" href="index.html" aria-label="Agrolar, página inicial"
+                    ><span class="brand-mark" aria-hidden="true"
+                        ><svg viewBox="0 0 48 48" width="30" height="30">
+                            <path
+                                fill="currentColor"
+                                d="M44 4C36 12 23 10 15 19 9 25 8 32 6 42c7-7 16-15 29-24-8 9-18 16-25 25 8-5 19-5 25-11 7-7 9-15 9-28Z"
+                            /></svg></span
+                    ><span class="brand-copy"
+                        ><strong>AGROLAR</strong><small>AGRO E CONSTRUÇÃO</small></span
+                    ></a
+                >
+                <form
+                    class="global-search"
+                    role="search"
+                    aria-label="Busca geral"
+                    action="busca.html"
+                    method="get"
+                >
+                    <label for="busca-geral" class="sr-only">Buscar materiais e produtos</label
+                    ><input
+                        id="busca-geral"
+                        name="q"
+                        type="search"
+                        maxlength="100"
+                        placeholder="Buscar materiais e produtos"
+                    /><button type="submit" aria-label="Buscar">
+                        <svg
+                            class="icon"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="1.55"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            aria-hidden="true"
+                        >
+                            <circle cx="10.5" cy="10.5" r="5.5" />
+                            <path d="m15 15 4.5 4.5" />
+                        </svg>
+                    </button>
+                </form>
+                <div class="top-actions">
+                    <a class="button top-quote" href="orcamento.html" aria-current="page"
+                        >Pedir orçamento</a
+                    ><a class="cart-link" href="carrinho.html" aria-label="Carrinho"
+                        ><svg
+                            class="icon"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="1.55"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            aria-hidden="true"
+                        >
+                            <path d="M3 4h3l2.5 10H19l2-7H7m2 11h.01M18 18h.01" />
+                            <circle cx="9" cy="19" r="1" />
+                            <circle cx="18" cy="19" r="1" /></svg
+                        ><span data-cart-count hidden>0</span></a
+                    >
+                </div>
+            </div>
+            <div class="nav-band">
+                <nav class="shell market-nav" aria-label="Navegação principal">
+                    <details class="category-menu">
+                        <summary>Categorias</summary>
+                        <ul>
+                            <li><a href="construcao.html">Construção</a></li>
+                            <li><a href="hidraulica.html">Hidráulica</a></li>
+                            <li><a href="ferramentas.html">Ferramentas</a></li>
+                            <li><a href="jardinagem.html">Jardinagem</a></li>
+                            <li><a href="agro.html">Agropecuária</a></li>
+                            <li><a href="pets.html">Pets</a></li>
+                        </ul>
+                    </details>
+                    <a class="nav-category" href="construcao.html">Construção</a>
+                    <a class="nav-category" href="hidraulica.html">Hidráulica</a>
+                    <a class="nav-category" href="ferramentas.html">Ferramentas</a>
+                    <a class="nav-category" href="jardinagem.html">Jardinagem</a>
+                    <a class="nav-category" href="agro.html">Agropecuária</a>
+                    <a class="nav-category" href="pets.html">Pets</a>
+                    <a href="ofertas.html">Ofertas</a><a href="contato.html">Contato</a>
+                    <a class="nav-favorites" href="favoritos.html"
+                        ><svg class="nav-heart" viewBox="0 0 24 24" aria-hidden="true">
+                            <path
+                                d="M12 21S3 15.4 3 8.9a4.9 4.9 0 0 1 9-2.7 4.9 4.9 0 0 1 9 2.7C21 15.4 12 21 12 21Z"
+                            /></svg
+                        ><span>Meus Favoritos</span></a
+                    >
+                </nav>
+            </div>
+        </header>
+
+        <!-- Conteúdo principal da página -->
+        <main id="conteudo" tabindex="-1">
+            <nav class="shell breadcrumb" aria-label="Caminho da página">
+                <ol>
+                    <li><a href="index.html">Início</a></li>
+                    <li aria-current="page">Orçamento</li>
+                </ol>
+            </nav>
+            <section class="title-band">
+                <div class="shell"><h1>Orçamento</h1></div>
+            </section>
+            <section class="shell section budget" aria-labelledby="dados-orcamento">
+                <p class="lead">
+                    Escolha a categoria, marque os produtos e ajuste a quantidade de cada um.
+                </p>
+                <noscript
+                    ><p class="empty">
+                        Ative o JavaScript do navegador para escolher produtos e montar o orçamento.
+                    </p></noscript
+                >
+                <form id="orcamento" method="post" novalidate hidden>
+                    <fieldset class="form-panel">
+                        <legend id="dados-orcamento">Dados para o orçamento</legend>
+                        <p class="note" id="dados-demo">
+                            Use dados fictícios. Nome, endereço e contato não são armazenados nem
+                            enviados.
+                        </p>
+                        <div class="form-fields">
+                            <div class="field">
+                                <label for="nome"
+                                    >Nome e sobrenome <span class="required">(obrigatório)</span></label
+                                ><input
+                                    id="nome"
+                                    name="nome"
+                                    type="text"
+                                    maxlength="90"
+                                    required
+                                    autocomplete="off"
+                                    aria-describedby="dados-demo"
+                                />
+                            </div>
+                            <div class="field">
+                                <label for="endereco"
+                                    >Endereço <span class="required">(obrigatório)</span></label
+                                ><input
+                                    id="endereco"
+                                    name="endereco"
+                                    type="text"
+                                    maxlength="180"
+                                    required
+                                    autocomplete="off"
+                                    aria-describedby="dados-demo"
+                                />
+                            </div>
+                            <div class="field">
+                                <label for="numero"
+                                    >Número <span class="required">(obrigatório)</span></label
+                                ><input
+                                    id="numero"
+                                    name="numero"
+                                    type="text"
+                                    maxlength="14"
+                                    required
+                                    autocomplete="off"
+                                    aria-describedby="numero-ajuda"
+                                /><small class="note" id="numero-ajuda"
+                                    >Se o imóvel não tiver número, digite s/n.</small
+                                >
+                            </div>
+                            <div class="field">
+                                <label for="contato"
+                                    >Contato <span class="required">(obrigatório)</span></label
+                                ><input
+                                    id="contato"
+                                    name="contato"
+                                    type="tel"
+                                    inputmode="tel"
+                                    maxlength="20"
+                                    required
+                                    placeholder="(00) 00000-0000"
+                                    autocomplete="off"
+                                />
+                            </div>
+                            <div class="field">
+                                <label for="categoria">Categoria</label
+                                ><select id="categoria" name="categoria" required>
+                                    <option value="">Selecione uma categoria</option>
+                                    <option value="construcao">Construção</option>
+                                    <option value="hidraulica">Hidráulica</option>
+                                    <option value="ferramentas">Ferramentas</option>
+                                    <option value="jardinagem">Jardinagem</option>
+                                    <option value="agro">Agropecuária</option>
+                                    <option value="pets">Pets</option>
+                                </select>
+                            </div>
+                        </div>
+                    </fieldset>
+                    <section class="selection-zone" aria-labelledby="produtos-da-categoria">
+                        <h2 id="produtos-da-categoria">Produtos da categoria</h2>
+                        <p id="escolha-categoria" class="empty">
+                            Selecione uma categoria para ver os produtos.
+                        </p>
+                        <p id="status-selecao" class="note" role="status"></p>
+                        <ul class="selection-cards" id="produtos-orcamento"></ul>
+                        <div class="more-row">
+                            <button type="button" class="button outline" id="ver-mais-orcamento" hidden>
+                                Ver mais <span aria-hidden="true">⌄</span>
+                            </button>
+                        </div>
+                    </section>
+                    <p id="erro-orcamento" class="error" role="alert" hidden></p>
+                    <div class="budget-actions">
+                        <button type="submit" class="button">Enviar ao carrinho</button
+                        ><button type="reset" class="button outline">Limpar</button>
+                    </div>
+                </form>
+            </section>
+        </main>
+
+        <!-- Rodapé: informações e créditos -->
+        <footer class="site-footer">
+            <div class="shell">
+                <div class="footer-grid">
+                    <div>
+                        <strong>Agrolar | Agro e Construção</strong>
+                        <p>Sinop, MT</p>
+                    </div>
+                    <address>Av. Avaliação Nota Dez<br />Contato: 6691010-1010</address>
+                </div>
+                <p class="credits">Todos os direitos reservados @Glau e João.</p>
+            </div>
+        </footer>
+    </body>
+</html>
